@@ -1,6 +1,6 @@
 {
   "name": "Orca Slicer - BETA",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "slug": "orcaslicer",
   "image": "ghcr.io/ddanii/ha-app-orcaslicer",
   "description": "Orca Slicer is an open source slicer for FDM printers",
