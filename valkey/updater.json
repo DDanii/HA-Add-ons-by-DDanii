@@ -3,6 +3,6 @@
   "slug": "valkey",
   "source": "github",
   "upstream_repo": "valkey-io/valkey",
-  "upstream_version": "9.2.0",
-  "last_update": "2026-11-25"
+  "upstream_version": "9.2.1",
+  "last_update": "2026-11-30"
 }
