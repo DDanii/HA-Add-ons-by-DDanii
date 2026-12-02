@@ -1,0 +1,36 @@
+{
+   "name": "Coder",
+   "slug": "coder",
+   "version": "0.0.1",
+   "stage": "experimental",
+   "image": "ghcr.io/ddanii/ha-app-coder",
+   "description": "DEVELOPMENT self-hosted cloud development",
+   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/coder",
+   "map": [
+      "addon_config:rw"
+   ],
+   "init": false,
+   "options": {
+      "ssl": false,
+      "certfile": "fullchain.pem",
+      "keyfile": "privkey.pem"
+   },
+   "schema": {
+      "ssl": "bool",
+      "certfile": "str",
+      "keyfile": "str"
+   },
+   "ports": {
+      "7080/tcp": 7080
+   },
+   "ports_description": {
+      "7080/tcp": "Web interface http"
+   },
+   "ingress": true,
+   "ingress_port": 7080,
+   "ingress_stream": true,
+   "arch": [
+      "amd64",
+      "aarch64"
+   ]
+}
