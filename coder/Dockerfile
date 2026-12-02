@@ -7,6 +7,8 @@ ARG BUILD_ARCH
 
 USER root
 
+SHELL ["/bin/bash", "-c"]
+
 RUN apt-get update; apt-get install -y jq bash wget tar curl
 
 RUN mkdir -p /tmp/bashio && \
