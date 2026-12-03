@@ -7,9 +7,7 @@ ARG BUILD_ARCH
 
 USER root
 
-SHELL ["/bin/bash", "-c"]
-
-RUN apk add jq bash wget tar curl sudo
+RUN apk add jq bash wget tar curl sudo docker
 
 RUN mkdir -p /tmp/bashio && \
     wget -q -O - "https://github.com/hassio-addons/bashio/archive/refs/tags/v0.17.5.tar.gz" | \

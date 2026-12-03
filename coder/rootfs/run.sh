@@ -9,6 +9,9 @@ for KEY in "${arr[@]}"; do
     fi
 done
 
+mkdir -p "$DATA_LOCATION"
+ln -s "$DATA_LOCATION" /home/coder
+
 CONFIGPATH="/config/custom.sh"
 
 if [ ! -f $CONFIGPATH ]; then
