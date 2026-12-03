@@ -1,0 +1,694 @@
+configuration:
+  DATA_LOCATION:
+    name: "Data location"
+    description: "Path where Coder data is stored."
+  CODER_CACHE_DIRECTORY:
+    name: "Cache directory"
+    description: "The directory to cache temporary files. If unspecified and $CACHE_DIRECTORY is set, it will be used for compatibility with systemd. This directory is NOT safe to be configured as a shared directory across coderd/provisionerd replicas."
+  CODER_DEFAULT_OAUTH_REFRESH_LIFETIME:
+    name: "Default OAuth refresh lifetime"
+    description: "The default lifetime duration for OAuth2 refresh tokens. This controls how long refresh tokens remain valid after issuance or rotation."
+  CODER_DEFAULT_TOKEN_LIFETIME:
+    name: "Default token lifetime"
+    description: "The default lifetime duration for API tokens. This value is used when creating a token without specifying a duration, such as when authenticating the CLI or an IDE plugin."
+  CODER_DISABLE_CHAT_CALLER_SUPPLIED_TOOLS:
+    name: "Disable chat caller-supplied tools"
+    description: "Disable caller-supplied tools in chats. Chat requests that include unsafe_dynamic_tools or inline_mcp_servers are rejected, and existing chats run without their dynamic tools and inline MCP servers."
+  CODER_DISABLE_CHAT_SHARING:
+    name: "Disable chat sharing"
+    description: "Disable chat and chat project sharing. Existing shares stop granting access and new shares are rejected. Owners keep access to their own chats and projects, and administrators keep only the access their roles grant."
+  CODER_DISABLE_OWNER_WORKSPACE_ACCESS:
+    name: "Disable owner workspace access"
+    description: "Remove the permission for the 'owner' role to have workspace execution on all workspaces. This prevents the 'owner' from ssh, apps, and terminal access based on the 'owner' role. They still have their user permissions to access their own workspaces."
+  CODER_DISABLE_PATH_APPS:
+    name: "Disable path apps"
+    description: "Disable workspace apps that are not served from subdomains. Path-based apps can make requests to the Coder API and pose a security risk when the workspace serves malicious JavaScript. This is recommended for security purposes if a --wildcard-access-url is configured."
+  CODER_DISABLE_USER_SECRET_FILE_PATH:
+    name: "Disable user secret file path"
+    description: "Disable Coder-managed file path delivery for user secrets. Stored paths remain until users clear them and resume if this setting is turned off."
+  CODER_DISABLE_WORKSPACE_AGENT_CONTEXT_SYNC:
+    name: "Disable workspace agent context sync"
+    description: "Stop persisting workspace agent context snapshots (instructions, skills, and MCP state used for pinned chat context). When set, coderd rejects agent context pushes as unimplemented and agents stop sending them; chats cannot pin workspace context. Use this to shed the database write load of context sync on large deployments."
+  CODER_DISABLE_WORKSPACE_SHARING:
+    name: "Disable workspace sharing"
+    description: "Disable workspace sharing. Workspace ACL checking is disabled and only owners can have ssh, apps and terminal access to workspaces. Access based on the 'owner' role is also allowed unless disabled via --disable-owner-workspace-access."
+  CODER_SWAGGER_ENABLE:
+    name: "Enable swagger endpoint"
+    description: "Expose the swagger endpoint via /swagger."
+  CODER_EXPERIMENTS:
+    name: "Experiments"
+    description: "Enable one or more experiments. These are not ready for production. Separate multiple experiments with commas, or enter '*' to opt-in to all available experiments."
+  CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE:
+    name: "External auth GitHub default provider enable"
+    description: "Enable the default GitHub external auth provider managed by Coder."
+  CODER_EXTERNAL_TOKEN_ENCRYPTION_KEYS:
+    name: "External token encryption keys"
+    description: "Encrypt OIDC and Git authentication tokens with AES-256-GCM in the database. The value must be a comma-separated list of base64-encoded keys. Each key, when base64-decoded, must be exactly 32 bytes in length. The first key will be used to encrypt new values. Subsequent keys will be used as a fallback when decrypting. During normal operation it is recommended to only set one key unless you are in the process of rotating keys with the `coder server dbcrypt rotate` command."
+  CODER_PG_AUTH:
+    name: "Postgres auth"
+    description: "Type of auth to use when connecting to postgres. For AWS RDS, using IAM authentication (awsiamrds) is recommended."
+  CODER_PG_CONN_MAX_IDLE:
+    name: "Postgres connection max idle"
+    description: "Maximum number of idle connections to the database. Set to \"auto\" (the default) to use max open / 3. Value must be greater or equal to 0; 0 means explicitly no idle connections."
+  CODER_PG_CONN_MAX_OPEN:
+    name: "Postgres connection max open"
+    description: "Maximum number of open connections to the database. Defaults to 10."
+  CODER_PG_CONNECTION_URL:
+    name: "Postgres connection URL"
+    description: "URL of a PostgreSQL database. If empty, PostgreSQL binaries will be downloaded from Maven (https://repo1.maven.org/maven2) and store all data in the config root. Access the built-in database with \"coder server postgres-builtin-url\". Note that any special characters in the URL must be URL-encoded."
+  CODER_SCIM_AUTH_HEADER:
+    name: "SCIM API key"
+    description: "Enables SCIM and sets the authentication header for the built-in SCIM server. New users are automatically created with OIDC authentication."
+  CODER_SCIM_USE_LEGACY:
+    name: "SCIM use legacy"
+    description: "Use the legacy SCIM implementation instead of the SCIM 2.0 handler. This is provided for backward compatibility for existing users."
+  CODER_SSH_KEYGEN_ALGORITHM:
+    name: "SSH keygen algorithm"
+    description: "The algorithm to use for generating ssh keys. Accepted values are \"ed25519\", \"ecdsa\", or \"rsa4096\"."
+  CODER_SUPPORT_LINKS:
+    name: "Support links"
+    description: "Support links to display in the top right drop down menu."
+  CODER_TERMS_OF_SERVICE_URL:
+    name: "Terms of service URL"
+    description: "A URL to an external Terms of Service that must be accepted by users when logging in."
+  CODER_UPDATE_CHECK:
+    name: "Update check"
+    description: "Periodically check for new releases of Coder and inform the owner. The check is performed once per day."
+  CODER_AI_BUDGET_PERIOD:
+    name: "AI budget period"
+    description: "Determines when accumulated AI spend resets to zero, aligned to UTC calendar boundaries. Only \"month\" is currently supported."
+  CODER_AI_BUDGET_POLICY:
+    name: "AI budget policy"
+    description: "Determines the effective group when a user belongs to multiple groups with AI budgets. \"highest\" selects the group with the largest spend limit, and is currently the only supported value."
+  CODER_AI_GATEWAY_DUMP_DIR:
+    name: "API dump directory"
+    description: "Base directory for dumping AI Gateway request/response pairs to disk for debugging. When set, each provider writes under a subdirectory named after the provider. Sensitive headers are redacted. Leave empty to disable."
+  CODER_AI_GATEWAY_ACTOR_HEADER_EMAIL:
+    name: "Actor header email"
+    description: "Header name for the authenticated user's email address. Empty disables this header. Requires AI Gateway actor headers to be enabled. Applies to every configured provider; email is personal information."
+  CODER_AI_GATEWAY_ACTOR_HEADER_ID:
+    name: "Actor header ID"
+    description: "Header name for the authenticated user's ID. Empty disables this header. Requires AI Gateway actor headers to be enabled."
+  CODER_AI_GATEWAY_ACTOR_HEADER_USERNAME:
+    name: "Actor header username"
+    description: "Header name for the authenticated user's username. Empty disables this header. Requires AI Gateway actor headers to be enabled."
+  CODER_AI_GATEWAY_ALLOW_BYOK:
+    name: "Allow BYOK"
+    description: "Allow users to provide their own LLM API keys or subscriptions. When disabled, only centralized key authentication is permitted."
+  CODER_AI_GATEWAY_CIRCUIT_BREAKER_ENABLED:
+    name: "Circuit breaker enabled"
+    description: "Enable the circuit breaker to protect against cascading failures from upstream AI provider overload (503, 529)."
+  CODER_AI_GATEWAY_RETENTION:
+    name: "Data retention duration"
+    description: "Length of time to retain data such as interceptions and all related records (token, prompt, tool use)."
+  CODER_AI_GATEWAY_DISABLE_CONTENT_RECORDING:
+    name: "Disable content recording"
+    description: "Stop recording the content of intercepted conversations. No user prompt, tool call or model reasoning record is stored, including tool names and the arguments they were called with. Interceptions and token usage are still recorded, so cost controls, budget enforcement and spend reporting are unaffected. Sessions show no conversation detail, prompt and tool call telemetry report zero, and interceptions are no longer grouped into threads for clients that do not send their own session ID. Combine with --ai-gateway-structured-logging-source=gateway to keep exporting these records to a SIEM instead."
+  CODER_AI_GATEWAY_ENABLED:
+    name: "Enabled"
+    description: "Whether to start an in-memory AI Gateway instance."
+  CODER_AI_GATEWAY_MAX_CONCURRENCY:
+    name: "Max concurrency"
+    description: "Maximum number of concurrent AI Gateway requests per replica. Set to 0 to disable (unlimited)."
+  CODER_AI_GATEWAY_RATE_LIMIT:
+    name: "Rate limit"
+    description: "Maximum number of AI Gateway requests per second per replica. Set to 0 to disable (unlimited)."
+  CODER_AI_GATEWAY_SEND_ACTOR_HEADERS:
+    name: "Send actor headers"
+    description: "Add configured headers identifying the authenticated user to intercepted upstream requests. Use this when a proxy between AI Gateway and an upstream AI provider needs user identity. When enabled, removes client-supplied headers at configured actor-header destinations before adding authenticated values. Client headers starting with X-AI-Bridge-Actor are always removed."
+  CODER_AI_GATEWAY_STRUCTURED_LOGGING:
+    name: "Structured logging"
+    description: "Emit structured logs for AI Gateway interception records. Use this for exporting these records to external SIEM or observability systems."
+  CODER_AI_GATEWAY_STRUCTURED_LOGGING_SOURCE:
+    name: "Structured logging source"
+    description: "Which process emits AI Gateway interception records when structured logging is enabled: coderd, the gateway, or both. The gateway emits records that are never persisted, such as those dropped by --ai-gateway-disable-content-recording, but cannot report thread_parent_id or thread_root_id. Use both to verify a move from one to the other; records reaching coderd are then reported twice. A standalone gateway must be configured to emit its own records, and its logs shipped rather than coderd's."
+  CODER_AI_GATEWAY_PROXY_DUMP_DIR:
+    name: "API dump directory"
+    description: "Directory for dumping MITM request/response pairs to disk for debugging. When set, each proxied request produces .req.txt and .resp.txt files organized by provider. Sensitive headers are redacted. Leave empty to disable."
+  CODER_AI_GATEWAY_PROXY_ALLOWED_PRIVATE_CIDRS:
+    name: "Allowed private CIDRs"
+    description: "Comma-separated list of CIDR ranges that are permitted even though they fall within blocked private/reserved IP ranges. By default all private ranges are blocked to prevent SSRF attacks. Use this to allow access to specific internal networks."
+  CODER_AI_GATEWAY_PROXY_ENABLED:
+    name: "Enabled"
+    description: "Enable the AI Gateway MITM Proxy for intercepting and decrypting AI provider requests."
+  CODER_AI_GATEWAY_PROXY_LISTEN_ADDR:
+    name: "Listen address"
+    description: "The address the AI Gateway Proxy will listen on."
+  CODER_AI_GATEWAY_PROXY_CERT_FILE:
+    name: "MITM CA certificate file"
+    description: "Path to the CA certificate file used to intercept (MITM) HTTPS traffic from AI clients. This CA must be trusted by AI clients for the proxy to decrypt their requests."
+  CODER_AI_GATEWAY_PROXY_KEY_FILE:
+    name: "MITM CA key file"
+    description: "Path to the CA private key file used to intercept (MITM) HTTPS traffic from AI clients."
+  CODER_AI_GATEWAY_PROXY_TLS_CERT_FILE:
+    name: "TLS certificate file"
+    description: "Path to the TLS certificate file for the AI Gateway Proxy listener. Must be set together with AI Gateway Proxy TLS Key File."
+  CODER_AI_GATEWAY_PROXY_TLS_KEY_FILE:
+    name: "TLS key file"
+    description: "Path to the TLS private key file for the AI Gateway Proxy listener. Must be set together with AI Gateway Proxy TLS Certificate File."
+  CODER_AI_GATEWAY_PROXY_TARGET:
+    name: "Target"
+    description: "Base URL of the AI Gateway to forward intercepted requests to. Defaults to the embedded AI Gateway address at the Coder access URL plus /api/v2/ai-gateway."
+  CODER_AI_GATEWAY_PROXY_UPSTREAM:
+    name: "Upstream proxy"
+    description: "URL of an upstream HTTP proxy to chain tunneled (non-allowlisted) requests through. Format: http://[user:pass@]host:port or https://[user:pass@]host:port."
+  CODER_AI_GATEWAY_PROXY_UPSTREAM_CA:
+    name: "Upstream proxy CA"
+    description: "Path to a PEM-encoded CA certificate to trust for the upstream proxy's TLS connection. Only needed for HTTPS upstream proxies with certificates not trusted by the system. If not provided, the system certificate pool is used."
+  CODER_CHAT_DEBUG_LOGGING_ENABLED:
+    name: "Debug logging enabled"
+    description: "Force chat debug logging on for every chat, bypassing the runtime admin and user opt-in settings."
+  CODER_CHAT_MAX_ATTACHMENTS_PER_CHAT:
+    name: "Max attachments per chat"
+    description: "Maximum number of files linked to a chat, including user uploads, files the agent attaches, and desktop recordings and their thumbnails. Linking a file beyond the limit permanently deletes the chat's earliest-uploaded files, and earlier messages show them as expired. A message that includes more files than the limit is rejected with HTTP 400. Must be at least 1."
+  CODER_CHAT_MAX_CONCURRENT_RECORDING_UPLOADS:
+    name: "Max concurrent recording uploads"
+    description: "Maximum number of virtual desktop recordings that each Coder server stores at the same time. Each upload holds the recording and its thumbnail in memory, up to 110 MB. Additional recordings wait for a free slot and are discarded if none frees up within 90 seconds. Must be at least 1."
+  CODER_CHAT_MAX_GENERATION_RETRIES:
+    name: "Max generation retries"
+    description: "Maximum number of consecutive retries after a model generation fails with a transient error, such as a rate limit, an overloaded provider, or a stream that stops sending data. The count resets after each successful step. When the retries run out, the chat moves to the error state and shows the provider error. Advisor calls and the generation of chat titles, summaries, and turn status labels use the same limit. Must be at least 1."
+  CODER_CHAT_MAX_PROMPT_BYTES:
+    name: "Max prompt bytes"
+    description: "Maximum size in bytes of the deployment system prompt, the plan mode instructions, and each user's custom prompt. Saving a longer prompt fails with HTTP 400. Lowering the limit does not affect prompts that are already saved. Must be at least 1."
+  CODER_CHAT_MAX_QUEUED_MESSAGES_PER_CHAT:
+    name: "Max queued messages per chat"
+    description: "Maximum number of messages that can be queued in a chat. Sending a message to a chat whose queue is full fails with HTTP 429. Must be at least 1."
+  CODER_CHAT_MAX_STEPS_PER_TURN:
+    name: "Max steps per turn"
+    description: "Maximum number of steps in a chat turn. Each model response is one step; compaction summaries, advisor calls, and retried attempts do not count. A turn that reaches the limit runs the tools from the last response, then ends without an error. Must be at least 1."
+  CODER_CHAT_STREAM_SILENCE_TIMEOUT:
+    name: "Stream silence timeout"
+    description: "Maximum time to wait for the next streamed part from the chat model before the attempt is canceled and retried. This also bounds the time to first token. Set to 0 to disable. Must be no more than 24h."
+  CODER_CLI_UPGRADE_MESSAGE:
+    name: "CLI upgrade message"
+    description: "The upgrade message to display to users when a client/server mismatch is detected. By default it instructs users to update using 'curl -fsSL https://coder.com/install.sh | sh'."
+  CODER_SSH_CONFIG_OPTIONS:
+    name: "SSH config options"
+    description: "These SSH config options will override the default SSH config options. Provide options in \"key=value\" or \"key value\" format separated by commas. Using this incorrectly can break SSH to your deployment, use cautiously. The following options are not allowed: Host, Match, Include, ProxyCommand, ProxyJump, LocalCommand, PermitLocalCommand, RemoteCommand, KnownHostsCommand, PKCS11Provider, SecurityKeyProvider, SmartcardDevice, XAuthLocation. Option values must not contain newline, carriage return, or NUL characters."
+  CODER_WEB_TERMINAL_RENDERER:
+    name: "Web terminal renderer"
+    description: "The renderer to use when opening a web terminal. Valid values are 'canvas', 'webgl', or 'dom'."
+  CODER_WORKSPACE_HOSTNAME_SUFFIX:
+    name: "Workspace hostname suffix"
+    description: "Workspace hostnames use this suffix in SSH config and Coder Connect on Coder Desktop. By default it is coder, resulting in names like myworkspace.coder. The suffix must not start with a dot, and must not contain spaces, newlines, or glob characters (* and ?)."
+  CODER_CONFIG_PATH:
+    name: "Path"
+    description: "Specify a YAML file to load configuration from."
+  CODER_EMAIL_FORCE_TLS:
+    name: "Force TLS"
+    description: "Force a TLS connection to the configured SMTP smarthost."
+  CODER_EMAIL_FROM:
+    name: "From address"
+    description: "The sender's address to use."
+  CODER_EMAIL_HELLO:
+    name: "Hello"
+    description: "The hostname identifying the SMTP server."
+  CODER_EMAIL_SMARTHOST:
+    name: "Smarthost"
+    description: "The intermediary SMTP host through which emails are sent."
+  CODER_EMAIL_AUTH_IDENTITY:
+    name: "Identity"
+    description: "Identity to use with PLAIN authentication."
+  CODER_EMAIL_AUTH_PASSWORD:
+    name: "Password"
+    description: "Password to use with PLAIN/LOGIN authentication."
+  CODER_EMAIL_AUTH_PASSWORD_FILE:
+    name: "Password file"
+    description: "File from which to load password for use with PLAIN/LOGIN authentication."
+  CODER_EMAIL_AUTH_USERNAME:
+    name: "Username"
+    description: "Username to use with PLAIN/LOGIN authentication."
+  CODER_EMAIL_TLS_CACERTFILE:
+    name: "Certificate authority file"
+    description: "CA certificate file to use."
+  CODER_EMAIL_TLS_CERTFILE:
+    name: "Certificate file"
+    description: "Certificate file to use."
+  CODER_EMAIL_TLS_CERTKEYFILE:
+    name: "Certificate key file"
+    description: "Certificate key file to use."
+  CODER_EMAIL_TLS_SERVERNAME:
+    name: "Server name"
+    description: "Server name to verify against the target certificate."
+  CODER_EMAIL_TLS_SKIPVERIFY:
+    name: "Skip certificate verification (insecure)"
+    description: "Skip verification of the target server's certificate (insecure)."
+  CODER_EMAIL_TLS_STARTTLS:
+    name: "StartTLS"
+    description: "Enable STARTTLS to upgrade insecure SMTP connections using TLS."
+  CODER_HEALTH_CHECK_REFRESH:
+    name: "Refresh"
+    description: "Refresh interval for healthchecks."
+  CODER_HEALTH_CHECK_THRESHOLD_DATABASE:
+    name: "Threshold: database"
+    description: "The threshold for the database health check. If the median latency of the database exceeds this threshold over 5 attempts, the database is considered unhealthy. The default value is 15ms."
+  CODER_ENABLE_TERRAFORM_DEBUG_MODE:
+    name: "Enable Terraform debug mode"
+    description: "Allow administrators to enable Terraform debug output."
+  CODER_LOGGING_HUMAN:
+    name: "Human log location"
+    description: "Output human-readable logs to a given file."
+  CODER_LOGGING_JSON:
+    name: "JSON log location"
+    description: "Output JSON logs to a given file."
+  CODER_LOG_FILTER:
+    name: "Log filter"
+    description: "Filter debug logs by matching against a given regex. Use .* to match all debug logs."
+  CODER_LOGGING_STACKDRIVER:
+    name: "Stackdriver log location"
+    description: "Output Stackdriver compatible logs to a given file."
+  CODER_PROMETHEUS_ADDRESS:
+    name: "Address"
+    description: "The bind address to serve prometheus metrics."
+  CODER_PROMETHEUS_AGGREGATE_AGENT_STATS_BY:
+    name: "Aggregate agent stats by"
+    description: "When collecting agent stats, aggregate metrics by a given set of comma-separated labels to reduce cardinality. Accepted values are agent_name, template_name, username, workspace_name."
+  CODER_PROMETHEUS_COLLECT_AGENT_STATS:
+    name: "Collect agent stats"
+    description: "Collect agent stats (may increase charges for metrics storage)."
+  CODER_PROMETHEUS_COLLECT_DB_METRICS:
+    name: "Collect database metrics"
+    description: "Collect database query metrics (may increase charges for metrics storage). If set to false, a reduced set of database metrics are still collected."
+  CODER_PROMETHEUS_ENABLE:
+    name: "Enable"
+    description: "Serve prometheus metrics on the address defined by prometheus address."
+  CODER_STATS_COLLECTION_USAGE_STATS_ENABLE:
+    name: "Enable"
+    description: "Enable the collection of application and workspace usage along with the associated API endpoints and the template insights page. Disabling this will also disable traffic and connection insights in the deployment stats shown to admins in the bottom bar of the Coder UI, and will prevent Prometheus collection of these values."
+  CODER_TRACE_LOGS:
+    name: "Capture logs in traces"
+    description: "Enables capturing of logs as events in traces. This is useful for debugging, but may result in a very large amount of events being sent to the tracing backend which may incur significant costs."
+  CODER_TRACE_ENABLE:
+    name: "Trace enable"
+    description: "Whether application tracing data is collected. It exports to a backend configured by environment variables. See: https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/exporter.md."
+  CODER_TRACE_HONEYCOMB_API_KEY:
+    name: "Trace Honeycomb API key"
+    description: "Enables trace exporting to Honeycomb.io using the provided API Key."
+  CODER_PPROF_ADDRESS:
+    name: "Address"
+    description: "The bind address to serve pprof."
+  CODER_PPROF_ENABLE:
+    name: "Enable"
+    description: "Serve pprof metrics on the address defined by pprof address."
+  CODER_MCP_ALLOWED_PRIVATE_CIDRS:
+    name: "Allowed private CIDRs"
+    description: "MCP server destinations in private or reserved IP ranges are blocked by default for SSRF protection. This applies to OAuth2 discovery, OAuth2 token and revocation exchanges, and runtime MCP connections from coderd. This option exempts specific CIDRs."
+  CODER_ACCESS_URL:
+    name: "Access URL"
+    description: "The URL that users will use to access the Coder deployment."
+  CODER_BROWSER_ONLY:
+    name: "Browser only"
+    description: "Whether Coder only allows connections to workspaces via the browser."
+  CODER_DOCS_URL:
+    name: "Docs URL"
+    description: "Specifies the custom docs URL."
+  CODER_PROXY_TRUSTED_HEADERS:
+    name: "Proxy trusted headers"
+    description: "Headers to trust for forwarding IP addresses. e.g. Cf-Connecting-Ip, True-Client-Ip, X-Forwarded-For."
+  CODER_PROXY_TRUSTED_ORIGINS:
+    name: "Proxy trusted origins"
+    description: "Origin addresses to respect \"proxy-trusted-headers\" and X-Forwarded-Host for subdomain app routing. e.g. 192.168.1.0/24."
+  CODER_REDIRECT_TO_ACCESS_URL:
+    name: "Redirect to access URL"
+    description: "Specifies whether to redirect requests that do not match the access URL host."
+  CODER_SAMESITE_AUTH_COOKIE:
+    name: "SameSite auth cookie"
+    description: "Controls the 'SameSite' property is set on browser session cookies."
+  CODER_SECURE_AUTH_COOKIE:
+    name: "Secure auth cookie"
+    description: "Controls if the 'Secure' property is set on browser session cookies."
+  CODER_SETUP_TOKEN:
+    name: "Setup token"
+    description: "The token that must be supplied to create the first user when the deployment is published through a try.coder.app tunnel. When empty, the server generates one and prints it at startup. It must be at least 24 characters."
+  CODER_WILDCARD_ACCESS_URL:
+    name: "Wildcard access URL"
+    description: "Specifies the wildcard hostname to use for workspace applications in the form \"*.example.com\"."
+  CODER_HOST_PREFIX_COOKIE:
+    name: "__Host prefix cookies"
+    description: "Recommended to be enabled. Enables `__Host-` prefix for cookies to guarantee they are only set by the right domain. This change is disruptive to any workspaces built before release 2.31, requiring a workspace restart."
+  CODER_CLUSTER_HOST:
+    name: "Host"
+    description: "Hostname or (more commonly) IP to reach this replica for clustering."
+  CODER_BLOCK_DIRECT:
+    name: "Block direct connections"
+    description: "Block peer-to-peer (aka. direct) workspace connections. All workspace connections from the CLI will be proxied through Coder (or custom configured DERP servers) and will never be peer-to-peer when enabled. Workspaces may still reach out to STUN servers to get their address until they are restarted after this change has been made, but new connections will still be proxied regardless."
+  CODER_DERP_CONFIG_PATH:
+    name: "Config path"
+    description: "Path to read a DERP mapping from. See: https://tailscale.com/kb/1118/custom-derp-servers/."
+  CODER_DERP_CONFIG_URL:
+    name: "Config URL"
+    description: "URL to fetch a DERP mapping on startup. See: https://tailscale.com/kb/1118/custom-derp-servers/."
+  CODER_DERP_FORCE_WEBSOCKETS:
+    name: "Force WebSockets"
+    description: "Force clients and agents to always use WebSocket to connect to DERP relay servers. By default, DERP uses `Upgrade: derp`, which may cause issues with some reverse proxies. Clients may automatically fallback to WebSocket if they detect an issue with `Upgrade: derp`, but this does not work in all situations."
+  CODER_DERP_SERVER_ENABLE:
+    name: "Server enable"
+    description: "Whether to enable or disable the embedded DERP relay server."
+  CODER_DERP_SERVER_REGION_NAME:
+    name: "Server region name"
+    description: "Region name that for the embedded DERP server."
+  CODER_DERP_SERVER_RELAY_URL:
+    name: "Server relay URL"
+    description: "An HTTP URL that is accessible by other replicas to relay DERP traffic. Required for high availability."
+  CODER_DERP_SERVER_STUN_ADDRESSES:
+    name: "Server STUN addresses"
+    description: "Addresses for STUN servers to establish P2P connections. It's recommended to have at least two STUN servers to give users the best chance of connecting P2P to workspaces. Each STUN server will get it's own DERP region, with region IDs starting at `--derp-server-region-id + 1`. Use special value 'disable' to turn off STUN completely."
+  CODER_ADDITIONAL_CSP_POLICY:
+    name: "Additional CSP policy"
+    description: "Coder configures a Content Security Policy (CSP) to protect against XSS attacks. This setting allows you to add additional CSP directives, which can open the attack surface of the deployment. Format matches the CSP directive format, e.g. --additional-csp-policy=\"script-src https://example.com\"."
+  CODER_DISABLE_PASSWORD_AUTH:
+    name: "Disable password authentication"
+    description: "Disable password authentication. This is recommended for security purposes in production deployments that rely on an identity provider. This applies to all users, including owners. Ensure an owner can sign in through your identity provider before enabling this. To recover access, unset this option, restart the server, and use `coder server create-admin-user` if needed."
+  CODER_DISABLE_SESSION_EXPIRY_REFRESH:
+    name: "Disable session expiry refresh"
+    description: "Disable automatic session expiry bumping due to activity. This forces all sessions to become invalid after the session expiry duration has been reached."
+  CODER_HTTP_ADDRESS:
+    name: "Address"
+    description: "HTTP bind address of the server. Unset to disable the HTTP endpoint."
+  CODER_MAX_TOKEN_LIFETIME:
+    name: "Max token lifetime"
+    description: "The maximum lifetime duration users can specify when creating an API token."
+  CODER_MAX_ADMIN_TOKEN_LIFETIME:
+    name: "Maximum admin token lifetime"
+    description: "The maximum lifetime duration administrators can specify when creating an API token."
+  CODER_PROXY_HEALTH_INTERVAL:
+    name: "Proxy health check interval"
+    description: "The interval in which coderd should be checking the status of workspace proxies."
+  CODER_SESSION_DURATION:
+    name: "Session duration"
+    description: "The token expiry duration for browser sessions. Sessions may last longer if they are actively making requests, but this functionality can be disabled via --disable-session-expiry-refresh."
+  CODER_STRICT_TRANSPORT_SECURITY:
+    name: "Strict-Transport-Security"
+    description: "Controls if the 'Strict-Transport-Security' header is set on all static file responses. This header should only be set if the server is accessed via HTTPS. This value is the MaxAge in seconds of the header."
+  CODER_STRICT_TRANSPORT_SECURITY_OPTIONS:
+    name: "Strict-Transport-Security options"
+    description: "Two optional fields can be set in the Strict-Transport-Security header; 'includeSubDomains' and 'preload'. The 'strict-transport-security' flag must be set to a non-zero value for these options to be used."
+  CODER_TLS_ADDRESS:
+    name: "Address"
+    description: "HTTPS bind address of the server."
+  CODER_TLS_ALLOW_INSECURE_CIPHERS:
+    name: "Allow insecure ciphers"
+    description: "By default, only ciphers marked as 'secure' are allowed to be used. See https://github.com/golang/go/blob/master/src/crypto/tls/cipher_suites.go#L82-L95."
+  CODER_TLS_CERT_FILE:
+    name: "Certificate files"
+    description: "Path to each certificate for TLS. It requires a PEM-encoded file. To configure the listener to use a CA certificate, concatenate the primary certificate and the CA certificate together. The primary certificate should appear first in the combined file."
+  CODER_TLS_CIPHERS:
+    name: "Ciphers"
+    description: "Specify specific TLS ciphers that allowed to be used. See https://github.com/golang/go/blob/master/src/crypto/tls/cipher_suites.go#L53-L75."
+  CODER_TLS_CLIENT_AUTH:
+    name: "Client auth"
+    description: "Policy the server will follow for TLS Client Authentication. Accepted values are \"none\", \"request\", \"require-any\", \"verify-if-given\", or \"require-and-verify\"."
+  CODER_TLS_CLIENT_CA_FILE:
+    name: "Client CA files"
+    description: "PEM-encoded Certificate Authority file used for checking the authenticity of client."
+  CODER_TLS_CLIENT_CERT_FILE:
+    name: "Client cert file"
+    description: "Path to certificate for client TLS authentication. It requires a PEM-encoded file."
+  CODER_TLS_CLIENT_KEY_FILE:
+    name: "Client key file"
+    description: "Path to key for client TLS authentication. It requires a PEM-encoded file."
+  CODER_TLS_ENABLE:
+    name: "Enable"
+    description: "Whether TLS will be enabled."
+  CODER_TLS_KEY_FILE:
+    name: "Key files"
+    description: "Paths to the private keys for each of the certificates. It requires a PEM-encoded file."
+  CODER_TLS_MIN_VERSION:
+    name: "Minimum version"
+    description: "Minimum supported version of TLS. Accepted values are \"tls10\", \"tls11\", \"tls12\" or \"tls13\"."
+  CODER_NOTIFICATIONS_DISPATCH_TIMEOUT:
+    name: "Dispatch timeout"
+    description: "How long to wait while a notification is being sent before giving up."
+  CODER_NOTIFICATIONS_MAX_SEND_ATTEMPTS:
+    name: "Max send attempts"
+    description: "The upper limit of attempts to send a notification."
+  CODER_NOTIFICATIONS_METHOD:
+    name: "Method"
+    description: "Which delivery method to use (available options: 'smtp', 'webhook')."
+  CODER_NOTIFICATIONS_EMAIL_FORCE_TLS:
+    name: "Force TLS"
+    description: "**Deprecated.** Force a TLS connection to the configured SMTP smarthost."
+  CODER_NOTIFICATIONS_EMAIL_FROM:
+    name: "From address"
+    description: "**Deprecated.** The sender's address to use."
+  CODER_NOTIFICATIONS_EMAIL_HELLO:
+    name: "Hello"
+    description: "**Deprecated.** The hostname identifying the SMTP server."
+  CODER_NOTIFICATIONS_EMAIL_SMARTHOST:
+    name: "Smarthost"
+    description: "**Deprecated.** The intermediary SMTP host through which emails are sent."
+  CODER_NOTIFICATIONS_EMAIL_AUTH_IDENTITY:
+    name: "Identity"
+    description: "**Deprecated.** Identity to use with PLAIN authentication."
+  CODER_NOTIFICATIONS_EMAIL_AUTH_PASSWORD:
+    name: "Password"
+    description: "**Deprecated.** Password to use with PLAIN/LOGIN authentication."
+  CODER_NOTIFICATIONS_EMAIL_AUTH_PASSWORD_FILE:
+    name: "Password file"
+    description: "**Deprecated.** File from which to load password for use with PLAIN/LOGIN authentication."
+  CODER_NOTIFICATIONS_EMAIL_AUTH_USERNAME:
+    name: "Username"
+    description: "**Deprecated.** Username to use with PLAIN/LOGIN authentication."
+  CODER_NOTIFICATIONS_EMAIL_TLS_CACERTFILE:
+    name: "Certificate authority file"
+    description: "**Deprecated.** CA certificate file to use."
+  CODER_NOTIFICATIONS_EMAIL_TLS_CERTFILE:
+    name: "Certificate file"
+    description: "**Deprecated.** Certificate file to use."
+  CODER_NOTIFICATIONS_EMAIL_TLS_CERTKEYFILE:
+    name: "Certificate key file"
+    description: "**Deprecated.** Certificate key file to use."
+  CODER_NOTIFICATIONS_EMAIL_TLS_SERVERNAME:
+    name: "Server name"
+    description: "**Deprecated.** Server name to verify against the target certificate."
+  CODER_NOTIFICATIONS_EMAIL_TLS_SKIPVERIFY:
+    name: "Skip certificate verification (insecure)"
+    description: "**Deprecated.** Skip verification of the target server's certificate (insecure)."
+  CODER_NOTIFICATIONS_EMAIL_TLS_STARTTLS:
+    name: "StartTLS"
+    description: "**Deprecated.** Enable STARTTLS to upgrade insecure SMTP connections using TLS."
+  CODER_NOTIFICATIONS_INBOX_ENABLED:
+    name: "Enabled"
+    description: "Enable Coder Inbox."
+  CODER_NOTIFICATIONS_WEBHOOK_ENDPOINT:
+    name: "Endpoint"
+    description: "The endpoint to which to send webhooks."
+  CODER_OAUTH2_GITHUB_ALLOW_EVERYONE:
+    name: "Allow everyone"
+    description: "Allow all logins, setting this option means allowed orgs and teams must be empty."
+  CODER_OAUTH2_GITHUB_ALLOW_SIGNUPS:
+    name: "Allow signups"
+    description: "Whether new users can sign up with GitHub."
+  CODER_OAUTH2_GITHUB_ALLOWED_ORGS:
+    name: "Allowed orgs"
+    description: "Organizations the user must be a member of to Login with GitHub."
+  CODER_OAUTH2_GITHUB_ALLOWED_TEAMS:
+    name: "Allowed teams"
+    description: "Teams inside organizations the user must be a member of to Login with GitHub. Structured as: `<organization-name>/<team-slug>`."
+  CODER_OAUTH2_GITHUB_CLIENT_ID:
+    name: "Client ID"
+    description: "Client ID for Login with GitHub."
+  CODER_OAUTH2_GITHUB_CLIENT_SECRET:
+    name: "Client secret"
+    description: "Client secret for Login with GitHub."
+  CODER_OAUTH2_GITHUB_DEFAULT_PROVIDER_ENABLE:
+    name: "Default provider enable"
+    description: "Enable the default GitHub OAuth2 provider managed by Coder."
+  CODER_OAUTH2_GITHUB_DEVICE_FLOW:
+    name: "Device flow"
+    description: "Enable device flow for Login with GitHub."
+  CODER_OAUTH2_GITHUB_ENTERPRISE_BASE_URL:
+    name: "Enterprise base URL"
+    description: "Base URL of a GitHub Enterprise deployment to use for Login with GitHub."
+  CODER_OAUTH2_PROVIDER_ENABLE:
+    name: "Enable"
+    description: "Enable the OAuth 2.1 authorization server, which lets external applications (such as MCP clients) obtain tokens for Coder on behalf of users. Disabled by default. When disabled, the OAuth2 endpoints and discovery documents return 404."
+  CODER_OIDC_GROUP_AUTO_CREATE:
+    name: "Enable OIDC group auto create"
+    description: "Automatically creates missing groups from a user's groups claim."
+  CODER_OIDC_ALLOW_SIGNUPS:
+    name: "Allow signups"
+    description: "Whether new users can sign up with OIDC."
+  CODER_OIDC_ALLOWED_GROUPS:
+    name: "Allowed groups"
+    description: "If provided any group name not in the list will not be allowed to authenticate. This allows for restricting access to a specific set of groups. This filter is applied after the group mapping and before the regex filter."
+  CODER_OIDC_AUTH_URL_PARAMS:
+    name: "Auth URL parameters"
+    description: "OIDC auth URL parameters to pass to the upstream provider."
+  CODER_OIDC_CLIENT_CERT_FILE:
+    name: "Client cert file"
+    description: "Pem encoded certificate file to use for oauth2 PKI/JWT authorization. The public certificate that accompanies oidc-client-key-file. A standard x509 certificate is expected."
+  CODER_OIDC_CLIENT_ID:
+    name: "Client ID"
+    description: "Client ID to use for Login with OIDC."
+  CODER_OIDC_CLIENT_KEY_FILE:
+    name: "Client key file"
+    description: "Pem encoded RSA private key to use for oauth2 PKI/JWT authorization. This can be used instead of oidc-client-secret if your IDP supports it."
+  CODER_OIDC_CLIENT_SECRET:
+    name: "Client secret"
+    description: "Client secret to use for Login with OIDC."
+  CODER_OIDC_EMAIL_DOMAIN:
+    name: "Email domain"
+    description: "Email domains that clients logging in with OIDC must match."
+  CODER_OIDC_EMAIL_FIELD:
+    name: "Email field"
+    description: "OIDC claim field to use as the email."
+  CODER_OIDC_GROUP_FIELD:
+    name: "Group field"
+    description: "This field must be set if using the group sync feature and the scope name is not 'groups'. Set to the claim to be used for groups."
+  CODER_OIDC_GROUP_MAPPING:
+    name: "Group mapping"
+    description: "A map of OIDC group IDs and the group in Coder it should map to. This is useful for when OIDC providers only return group IDs."
+  CODER_OIDC_IGNORE_EMAIL_VERIFIED:
+    name: "Ignore email verified"
+    description: "Ignore the email_verified claim from the upstream provider."
+  CODER_OIDC_IGNORE_USERINFO:
+    name: "Ignore UserInfo"
+    description: "Ignore the userinfo endpoint and only use the ID token for user information."
+  CODER_OIDC_ISSUER_URL:
+    name: "Issuer URL"
+    description: "Issuer URL to use for Login with OIDC."
+  CODER_OIDC_NAME_FIELD:
+    name: "Name field"
+    description: "OIDC claim field to use as the name."
+  CODER_OIDC_REDIRECT_URL:
+    name: "Redirect URL"
+    description: "Optional override of the default redirect url which uses the deployment's access url. Useful in situations where a deployment has more than 1 domain. Using this setting can also break OIDC, so use with caution."
+  CODER_OIDC_GROUP_REGEX_FILTER:
+    name: "Regex group filter"
+    description: "If provided any group name not matching the regex is ignored. This allows for filtering out groups that are not needed. This filter is applied after the group mapping."
+  CODER_OIDC_SCOPES:
+    name: "Scopes"
+    description: "Scopes to grant when authenticating with OIDC."
+  CODER_OIDC_USER_ROLE_DEFAULT:
+    name: "User role default"
+    description: "If user role sync is enabled, these roles are always included for all authenticated users. The 'member' role is always assigned."
+  CODER_OIDC_USER_ROLE_FIELD:
+    name: "User role field"
+    description: "This field must be set if using the user roles sync feature. Set this to the name of the claim used to store the user's role. The roles should be sent as an array of strings."
+  CODER_OIDC_USER_ROLE_MAPPING:
+    name: "User role mapping"
+    description: "A map of the OIDC passed in user roles and the groups in Coder it should map to. This is useful if the group names do not match. If mapped to the empty string, the role will ignored."
+  CODER_OIDC_USERNAME_FIELD:
+    name: "Username field"
+    description: "OIDC claim field to use as the username."
+  CODER_OIDC_SIGN_IN_TEXT:
+    name: "OpenID Connect sign in text"
+    description: "The text to show on the OpenID Connect sign in button."
+  CODER_OIDC_ICON_URL:
+    name: "OpenID Connect icon URL"
+    description: "URL pointing to the icon to use on the OpenID Connect login button."
+  CODER_OIDC_SIGNUPS_DISABLED_TEXT:
+    name: "Signups disabled text"
+    description: "The custom text to show on the error page informing about disabled OIDC signups. Markdown format is supported."
+  CODER_DANGEROUS_OIDC_SKIP_ISSUER_CHECKS:
+    name: "Skip OIDC issuer checks (not recommended)"
+    description: "OIDC issuer urls must match in the request, the id_token 'iss' claim, and in the well-known configuration. This flag disables that requirement, and can lead to an insecure OIDC configuration. It is not recommended to use this flag."
+  CODER_PROVISIONER_DISABLE_MODULE_CACHE:
+    name: "Disable Terraform module cache"
+    description: "Disable the reuse of Terraform modules cached at template import for all templates. Modules are re-downloaded on every workspace build. Individual templates cannot opt back in."
+  CODER_PROVISIONER_FORCE_CANCEL_INTERVAL:
+    name: "Force cancel interval"
+    description: "Time to force cancel provisioning tasks that are stuck."
+  CODER_PROVISIONER_DAEMON_PSK:
+    name: "Provisioner daemon pre-shared key (PSK)"
+    description: "Pre-shared key to authenticate external provisioner daemons to Coder server."
+  CODER_PROVISIONER_DAEMONS:
+    name: "Provisioner daemons"
+    description: "Number of provisioner daemons to create on start. If builds are stuck in queued state for a long time, consider increasing this."
+  CODER_PROVISIONER_DAEMON_POLL_INTERVAL:
+    name: "Poll interval"
+    description: "**Deprecated** and ignored."
+  CODER_PROVISIONER_DAEMON_POLL_JITTER:
+    name: "Poll jitter"
+    description: "**Deprecated** and ignored."
+  CODER_API_KEYS_RETENTION:
+    name: "API keys retention"
+    description: "How long expired API keys are retained before being deleted. Keeping expired keys allows the backend to return a more helpful error when a user tries to use an expired key. Set to 0 to disable automatic deletion of expired keys."
+  CODER_AUDIT_LOGS_RETENTION:
+    name: "Audit logs retention"
+    description: "How long audit log entries are retained. Set to 0 to disable (keep indefinitely). We advise keeping audit logs for at least a year, and in accordance with your compliance requirements."
+  CODER_BOUNDARY_LOG_RETENTION:
+    name: "Boundary log retention"
+    description: "How long boundary audit log entries are retained. Boundary logs record HTTP requests processed by a Boundary confinement proxy. Set to 0 to disable automatic deletion (keep indefinitely). Adjust to match your organization's regulatory requirements."
+  CODER_CONNECTION_LOGS_RETENTION:
+    name: "Connection logs retention"
+    description: "How long connection log entries are retained. Set to 0 to disable (keep indefinitely)."
+  CODER_WORKSPACE_AGENT_LOGS_RETENTION:
+    name: "Workspace agent logs retention"
+    description: "How long workspace agent logs are retained. Logs from non-latest builds are deleted if the agent hasn't connected within this period. Logs from the latest build are always retained. Set to 0 to disable automatic deletion."
+  CODER_TELEMETRY_ENABLE:
+    name: "Enable"
+    description: "Whether telemetry is enabled or not. Coder collects anonymized usage data to help improve our product."
+  CODER_DISABLE_TEMPLATE_BUILDER:
+    name: "Disable Template Builder"
+    description: "Disable the template builder feature for guided template creation. When disabled, all /api/v2/templatebuilder/* endpoints return 404."
+  CODER_TEMPLATE_BUILDER_REGISTRY_URL:
+    name: "Registry URL"
+    description: "The module registry host the template builder uses for module source paths (for example, \"registry.coder.com\" or \"mirror.internal:8443\"). An http(s):// scheme and trailing slash are stripped; a path, query, fragment, or credentials is rejected."
+  CODER_ALLOW_CUSTOM_QUIET_HOURS:
+    name: "Allow custom quiet hours"
+    description: "Allow users to set their own quiet hours schedule for workspaces to stop in (depending on template autostop requirement settings). If false, users can't change their quiet hours schedule and the site default is always used."
+  CODER_QUIET_HOURS_DEFAULT_SCHEDULE:
+    name: "Default quiet hours schedule"
+    description: "The default daily cron schedule applied to users that haven't set a custom quiet hours schedule themselves. The quiet hours schedule determines when workspaces will be force stopped due to the template's autostop requirement, and will round the max deadline up to be within the user's quiet hours window (or default). The format is the same as the standard cron format, but the day-of-month, month and day-of-week must be *. Only one hour and minute can be specified (ranges or comma separated values are not supported)."
+  CODER_WORKSPACE_PREBUILDS_RECONCILIATION_INTERVAL:
+    name: "Reconciliation interval"
+    description: "How often to reconcile workspace prebuilds state."
+  CODER_DANGEROUS_ALLOW_PATH_APP_SHARING:
+    name: "Allow path app sharing"
+    description: "Allow workspace apps that are not served from subdomains to be shared. Path-based app sharing is DISABLED by default for security purposes. Path-based apps can make requests to the Coder API and pose a security risk when the workspace serves malicious JavaScript. Path-based apps can be disabled entirely with --disable-path-apps for further security."
+  CODER_DANGEROUS_ALLOW_PATH_APP_SITE_OWNER_ACCESS:
+    name: "Allow site owners to access path apps"
+    description: "Allow site-owners to access workspace apps from workspaces they do not own. Owners cannot access path-based apps they do not own by default. Path-based apps can make requests to the Coder API and pose a security risk when the workspace serves malicious JavaScript. Path-based apps can be disabled entirely with --disable-path-apps for further security."
+  CODER_URL:
+    name: "URL"
+    description: "URL to a Coder deployment."
+  CODER_SESSION_TOKEN:
+    name: "Session token"
+    description: "Authentication token. For security, setting CODER_SESSION_TOKEN is preferred."
+  CODER_NO_VERSION_WARNING:
+    name: "Suppress version warning"
+    description: "Suppress warnings when the client and server versions do not match."
+  CODER_NO_FEATURE_WARNING:
+    name: "Suppress feature warning"
+    description: "Suppress warnings about unlicensed features."
+  CODER_ALLOW_REDIRECTS:
+    name: "Allow redirects"
+    description: "Follow HTTP redirects from the server instead of returning an error. Redirects may alter the request method or drop its body."
+  CODER_HEADER:
+    name: "Additional HTTP headers"
+    description: "Additional headers added to all requests in key=value format. Multiple headers can be specified."
+  CODER_HEADER_COMMAND:
+    name: "Header command"
+    description: "Command that outputs additional HTTP headers, one key=value header per line."
+  CODER_FORCE_TTY:
+    name: "Force TTY"
+    description: "Force the use of a TTY."
+  CODER_VERBOSE:
+    name: "Verbose output"
+    description: "Enable verbose output."
+  CODER_FLIGHT_RECORDER_SIZE:
+    name: "Flight recorder size"
+    description: "Number of below-level log entries to keep in memory and emit on errors. Set to 0 to disable."
+  CODER_DISABLE_DIRECT_CONNECTIONS:
+    name: "Disable direct connections"
+    description: "Disable direct peer-to-peer connections to workspaces."
+  CODER_DISABLE_NETWORK_TELEMETRY:
+    name: "Disable network telemetry"
+    description: "Disable network quality telemetry collected by the CLI when connecting to workspaces."
+  CODER_CLIENT_TLS_CA_FILE:
+    name: "Client TLS CA file"
+    description: "Path to a CA certificate file trusted for API and DERP connections."
+  CODER_CLIENT_TLS_CERT_FILE:
+    name: "Client TLS certificate file"
+    description: "Path to a client certificate file for mTLS authentication. Requires the client TLS key file."
+  CODER_CLIENT_TLS_KEY_FILE:
+    name: "Client TLS key file"
+    description: "Path to the client private key for mTLS authentication. Requires the client TLS certificate file."
+  CODER_USE_KEYRING:
+    name: "Use keyring"
+    description: "Store and retrieve session tokens using the operating system keyring. Defaults to true when supported."
+  CODER_CONFIG_DIR:
+    name: "Global config directory"
+    description: "Path to the global Coder config directory. Defaults to ~/.config/coderv2."

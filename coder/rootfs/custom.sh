@@ -2,4 +2,4 @@
 #write your custom commands befor the exec command
 
 
-sudo -u coder /opt/coder server
+sudo -E -u coder /opt/coder server

@@ -20,4 +20,8 @@ fi
 
 chmod +x $CONFIGPATH
 
+dockerd &
+
+adduser coder docker
+
 exec $CONFIGPATH
