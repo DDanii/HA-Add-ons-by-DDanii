@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -18,7 +18,7 @@
   ],
   "init": false,
   "environment": {
-     "CODER_HTTP_ADDRESS": "127.0.0.1:7080"
+     "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
   },
   "options": {
     "CODER_AUDIT_LOGS_RETENTION": "0",
