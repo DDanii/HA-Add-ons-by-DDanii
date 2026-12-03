@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -10,6 +10,9 @@
     "addon_config:rw",
     "media:rw",
     "share:rw"
+  ],
+  "devices": [
+      "/dev/fuse"
   ],
   "privileged": [
     "SYS_ADMIN",
@@ -21,15 +24,15 @@
      "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
   },
   "options": {
+    "INNER_DOCKER_DATA_ROOT": "/media/coder/docker",
     "CODER_AUDIT_LOGS_RETENTION": "0",
     "CODER_CONNECTION_LOGS_RETENTION": "0",
     "CODER_API_KEYS_RETENTION": "7d",
     "CODER_WORKSPACE_AGENT_LOGS_RETENTION": "7d",
     "CODER_AI_GATEWAY_RETENTION": "60d",
-    "CODER_CACHE_DIRECTORY": "/media/coder_cache",
+    "CODER_CACHE_DIRECTORY": "/media/coder/cache",
     "CODER_DEFAULT_OAUTH_REFRESH_LIFETIME": "720h0m0s",
     "CODER_DEFAULT_TOKEN_LIFETIME": "168h0m0s",
-    "CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE": true,
     "CODER_PG_AUTH": "password",
     "CODER_PG_CONN_MAX_IDLE": "auto",
     "CODER_PG_CONN_MAX_OPEN": 10,
@@ -122,6 +125,7 @@
     "CODER_CONFIG_DIR": "/config/coderv2"
   },
   "schema": {
+    "INNER_DOCKER_DATA_ROOT": "str",
     "CODER_ACCESS_URL": "url?",
     "CODER_AUDIT_LOGS_RETENTION": "str",
     "CODER_CONNECTION_LOGS_RETENTION": "str",
@@ -140,7 +144,6 @@
     "CODER_DISABLE_WORKSPACE_SHARING": "bool?",
     "CODER_SWAGGER_ENABLE": "bool?",
     "CODER_EXPERIMENTS": "str?",
-    "CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE": "bool",
     "CODER_EXTERNAL_TOKEN_ENCRYPTION_KEYS": "password?",
     "CODER_PG_AUTH": "list(password|awsiamrds)",
     "CODER_PG_CONN_MAX_IDLE": "str",

@@ -17,7 +17,10 @@ fi
 
 chmod +x $CONFIGPATH
 
-dockerd &
+dockerd \
+  --data-root $INNER_DOCKER_DATA_ROOT \
+  --storage-driver=fuse-overlayfs \
+  --host=unix:///var/run/docker.sock &
 
 adduser coder docker
 
