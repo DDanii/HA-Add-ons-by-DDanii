@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -17,14 +17,16 @@
   "privileged": [
     "SYS_ADMIN",
     "NET_ADMIN",
-    "MKNOD"
+    "MKNOD",
+    "SYS_RESOURCE"
   ],
   "init": false,
   "environment": {
      "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
   },
   "options": {
-    "INNER_DOCKER_DATA_ROOT": "/media/coder/docker",
+    "INNER_DOCKERD_DATA_ROOT": "/media/coder/docker",
+    "INNER_DOCKERD_ARGS": "",
     "CODER_AUDIT_LOGS_RETENTION": "0",
     "CODER_CONNECTION_LOGS_RETENTION": "0",
     "CODER_API_KEYS_RETENTION": "7d",
@@ -125,7 +127,8 @@
     "CODER_CONFIG_DIR": "/config/coderv2"
   },
   "schema": {
-    "INNER_DOCKER_DATA_ROOT": "str",
+    "INNER_DOCKERD_DATA_ROOT": "str",
+    "INNER_DOCKERD_ARGS": "str",
     "CODER_ACCESS_URL": "url?",
     "CODER_AUDIT_LOGS_RETENTION": "str",
     "CODER_CONNECTION_LOGS_RETENTION": "str",
