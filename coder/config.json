@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -358,9 +358,7 @@
   "ports_description": {
     "7080/tcp": "Web interface http"
   },
-  "ingress": true,
-  "ingress_port": 7080,
-  "ingress_stream": true,
+  "webui": "http://[HOST]:[PORT:7080]",
   "arch": [
     "amd64",
     "aarch64"
