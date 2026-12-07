@@ -17,7 +17,6 @@
   "privileged": [
     "SYS_ADMIN",
     "NET_ADMIN",
-    "MKNOD",
     "SYS_RESOURCE"
   ],
   "init": false,
