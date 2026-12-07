@@ -1,0 +1,12 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": ["config.json"],
+      "url": "https://raw.githubusercontent.com/frenck/action-addon-linter/v2.21.0/src/config.schema.json"
+    },
+    {
+      "fileMatch": ["build.json"],
+      "url": "https://raw.githubusercontent.com/frenck/action-addon-linter/v2.21.0/src/build.schema.json"
+    }
+  ]
+}
