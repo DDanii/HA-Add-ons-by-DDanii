@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "0.0.7",
+  "version": "2.40.0",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -12,7 +12,7 @@
     "share:rw"
   ],
   "devices": [
-      "/dev/fuse"
+    "/dev/fuse"
   ],
   "privileged": [
     "SYS_ADMIN",
@@ -22,7 +22,7 @@
   ],
   "init": false,
   "environment": {
-     "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
+    "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
   },
   "options": {
     "INNER_DOCKERD_DATA_ROOT": "/media/coder/docker",
