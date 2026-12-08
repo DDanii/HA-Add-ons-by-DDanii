@@ -1,0 +1,61 @@
+configuration:
+  ALLOWED_HOSTS:
+    name: Allowed hosts
+    description: Comma-separated hostnames or IP addresses allowed to access Floppy.
+  ADMIN_ENABLED:
+    name: Enable administrator account
+    description: Enable Floppy's administrator account.
+  DEBUG:
+    name: Enable debug mode
+    description: Enable Django debug mode. Keep disabled in production.
+  DEMO_ACCOUNT_ENABLED:
+    name: Enable demo account
+    description: Provision the public demo account after database migrations.
+  FLOPPY_PORT:
+    name: Floppy listening port
+    description: Internal web server port. Update the published port to match.
+  GUNICORN_THREADS:
+    name: Gunicorn threads
+    description: Number of threads per Gunicorn worker. Set only to override automatic sizing.
+  IGDB_ID:
+    name: IGDB client ID
+    description: Client ID for IGDB integration.
+  IGDB_SECRET:
+    name: IGDB client secret
+    description: Client secret for IGDB integration.
+  LASTFM_API_KEY:
+    name: Last.fm API key
+    description: API key for Last.fm integration.
+  MAL_API:
+    name: MyAnimeList client ID
+    description: Client ID for MyAnimeList integration.
+  PGID:
+    name: Group ID
+    description: Numeric group ID used for file ownership.
+  PUID:
+    name: User ID
+    description: Numeric user ID used for file ownership.
+  REDIS_URL:
+    name: Redis URL
+    description: Connection URL for the Redis server used by Floppy.
+  REGISTRATION:
+    name: Allow registration
+    description: Allow users to register new accounts.
+  SECRET:
+    name: Django secret key
+    description: >-
+      Required. Use a long random string. Existing installations using the
+      shipped value longstring must keep it to retain access to saved
+      integration credentials; rotate it deliberately later.
+  TMDB_API:
+    name: TMDB API key
+    description: API key for The Movie Database integration.
+  TVDB_API_KEY:
+    name: TVDB API key
+    description: API key for TheTVDB integration.
+  TZ:
+    name: Time zone
+    description: Container time zone in IANA format, for example Europe/Berlin.
+  WEB_CONCURRENCY:
+    name: Web worker concurrency
+    description: Number of web workers. Set only to override automatic resource-based sizing.
