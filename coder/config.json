@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "2.40.0.1",
+  "version": "2.40.0.2",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -18,7 +18,7 @@
     "SYS_ADMIN",
     "NET_ADMIN",
     "SYS_RESOURCE",
-    "CAP_SYS_PTRACE"
+    "SYS_PTRACE"
   ],
   "init": false,
   "environment": {
