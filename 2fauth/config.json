@@ -1,6 +1,6 @@
 {
   "name": "2FAuth",
-  "version": "9.1.0",
+  "version": "9.1.0.1",
   "slug": "2fauth",
   "image": "ghcr.io/ddanii/ha-app-2fauth",
   "description": "A Web app to manage your Two-Factor Authentication (2FA) accounts",
