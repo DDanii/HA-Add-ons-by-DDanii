@@ -134,5 +134,8 @@
   "arch": [
     "aarch64",
     "amd64"
+  ],
+  "breaking_versions": [
+    "9.1.0.1"
   ]
 }
