@@ -1,0 +1,295 @@
+configuration:
+  APP_KEY:
+    name: Application key
+    description: 32-character encryption key used for application security features
+  REDIS_HOST:
+    name: Redis host
+    description: Hostname or IP address of the Redis server
+  REDIS_PORT:
+    name: Redis port
+    description: Port used by the Redis server
+  REDIS_PASSWORD:
+    name: Redis password
+    description: Password used to authenticate with the Redis server
+  APP_NAME:
+    name: Application name
+    description: Name used for notifications and application displays
+  APP_ENV:
+    name: Application environment
+    description: Runtime environment for the application
+  APP_TIMEZONE:
+    name: Application timezone
+    description: Timezone used to record dates and times
+  AUTH_GUARD:
+    name: Authentication guard alias
+    description: Alternative variable for selecting the authentication method
+  APP_DEBUG:
+    name: Debug mode
+    description: Show detailed error messages and stack traces
+  SITE_OWNER:
+    name: Site owner
+    description: Name or identifier of the 2FAuth site owner
+  APP_KEY_FILE:
+    name: Application key file
+    description: Path to the file containing the application encryption key
+  APP_PREVIOUS_KEYS:
+    name: Previous application keys
+    description: Comma-separated former encryption keys used during key rotation
+  APP_URL:
+    name: Application URL
+    description: Public URL used to access the 2FAuth instance
+  ASSET_URL:
+    name: Asset URL
+    description: Optional URL from which application CSS and JavaScript assets are served
+  APP_SUBDIRECTORY:
+    name: Application subdirectory
+    description: URL path prefix when serving 2FAuth from a subdirectory
+  IS_DEMO_APP:
+    name: Demo application mode
+    description: Enable demonstration mode and disable selected features
+  PHP_MEMORY_LIMIT_TEMP_OVERRIDE:
+    name: Temporary PHP memory limit
+    description: Memory limit in megabytes temporarily used during QR code detection
+  THROTTLE_API:
+    name: API request limit
+    description: Maximum API calls per minute from one IP address
+  THROTTLE_API_DURING_IMPORT:
+    name: Import API request limit
+    description: Maximum Import feature API calls per minute from one IP address
+  LOGIN_THROTTLE:
+    name: Login attempt limit
+    description: Failed login attempts allowed per minute before requests are blocked
+  AUTHENTICATION_GUARD:
+    name: Authentication guard
+    description: Authentication method used by 2FAuth
+  AUTHENTICATION_LOG_RETENTION:
+    name: Authentication log retention
+    description: Number of days to retain authentication logs
+  AUTH_PROXY_HEADER_FOR_USER:
+    name: Proxy user header
+    description: HTTP header containing the authenticated proxy user name
+  AUTH_PROXY_HEADER_FOR_EMAIL:
+    name: Proxy email header
+    description: HTTP header containing the authenticated proxy user email
+  PROXY_LOGOUT_URL:
+    name: Proxy logout URL
+    description: URL opened when a user logs out through an authentication proxy
+  WEBAUTHN_NAME:
+    name: WebAuthn relying party name
+    description: Name of the relying party used during WebAuthn authentication
+  WEBAUTHN_ID:
+    name: WebAuthn relying party ID
+    description: Domain identifier of the relying party used during WebAuthn authentication
+  WEBAUTHN_USER_VERIFICATION:
+    name: WebAuthn user verification
+    description: User verification requirement for WebAuthn authentication
+  CACHE_DRIVER:
+    name: Cache driver
+    description: Storage driver used for application caching
+  CACHE_STORE:
+    name: Cache store alias
+    description: Alternative variable for selecting the cache driver
+  DB_CONNECTION:
+    name: Database connection
+    description: Database driver used by the application
+  DB_DATABASE:
+    name: Database name or file
+    description: Database name or path to the SQLite database file
+  DB_HOST:
+    name: Database host
+    description: Hostname or IP address of the database server
+  DB_PORT:
+    name: Database port
+    description: Port used to communicate with the database server
+  DB_USERNAME:
+    name: Database username
+    description: Username used to connect to the database
+  DB_PASSWORD:
+    name: Database password
+    description: Password used to connect to the database
+  DB_CHARSET:
+    name: Database character set
+    description: Character set used by the database connection
+  DB_COLLATION:
+    name: Database collation
+    description: Collation used by the MySQL database connection
+  DATABASE_URL:
+    name: Database URL
+    description: Connection URL containing database credentials and connection details
+  DB_URL:
+    name: Database URL alias
+    description: Alternative variable for providing the database connection URL
+  MYSQL_ATTR_SSL_CA:
+    name: MySQL SSL certificate
+    description: Absolute path to the root CA bundle for MySQL SSL connections
+  MAIL_MAILER:
+    name: Mail driver
+    description: Mail transport used to send application emails
+  MAILGUN_DOMAIN:
+    name: Mailgun domain
+    description: Domain configured for the Mailgun email service
+  MAILGUN_SECRET:
+    name: Mailgun secret
+    description: API secret used to authenticate with Mailgun
+  MAILGUN_ENDPOINT:
+    name: Mailgun endpoint
+    description: API endpoint used by the Mailgun email service
+  AWS_ACCESS_KEY_ID:
+    name: AWS access key ID
+    description: Access key ID used by Amazon SES
+  AWS_SECRET_ACCESS_KEY:
+    name: AWS secret access key
+    description: Secret access key used by Amazon SES
+  AWS_DEFAULT_REGION:
+    name: AWS default region
+    description: AWS region used by Amazon SES
+  POSTMARK_TOKEN:
+    name: Postmark token
+    description: API token used to authenticate with Postmark
+  MAIL_LOG_CHANNEL:
+    name: Mail log channel
+    description: Log channel used when the mail driver is set to log
+  MAIL_USERNAME:
+    name: Mail username
+    description: Username used to connect to the SMTP server
+  MAIL_PASSWORD:
+    name: Mail password
+    description: Password used to connect to the SMTP server
+  MAIL_ENCRYPTION:
+    name: Mail encryption
+    description: Encryption protocol used for SMTP email delivery
+  MAIL_HOST:
+    name: Mail server host
+    description: Hostname or IP address of the SMTP server
+  MAIL_PORT:
+    name: Mail server port
+    description: Port used to communicate with the mail server
+  MAIL_FROM_NAME:
+    name: Sender name
+    description: Name shown as the sender of application emails
+  MAIL_FROM_ADDRESS:
+    name: Sender email address
+    description: Email address used as the sender of application emails
+  MAIL_VERIFY_SSL_PEER:
+    name: Verify mail server certificate
+    description: Verify the SSL certificate when connecting to the SMTP server
+  MAIL_SENDMAIL_PATH:
+    name: Sendmail path
+    description: Path and arguments used to run the sendmail binary
+  LOG_CHANNEL:
+    name: Log channel
+    description: Destination used for application log entries
+  PAPERTRAIL_URL:
+    name: Papertrail URL
+    description: URL of the Papertrail instance receiving application logs
+  PAPERTRAIL_PORT:
+    name: Papertrail port
+    description: Port used to communicate with the Papertrail instance
+  LOG_STACK:
+    name: Log stack
+    description: Comma-separated log channels used when the log channel is stack
+  LOG_LEVEL:
+    name: Log level
+    description: Minimum severity of messages written to application logs
+  LOG_DAILY_DAYS:
+    name: Daily log retention
+    description: Number of daily log files to keep
+  LOG_SLACK_WEBHOOK_URL:
+    name: Slack webhook URL
+    description: Webhook URL used to send logs to Slack
+  LOG_SLACK_USERNAME:
+    name: Slack username
+    description: Username shown for messages sent to Slack
+  LOG_SLACK_EMOJI:
+    name: Slack emoji
+    description: Emoji code shown with messages sent to Slack
+  LOG_SYSLOG_FACILITY:
+    name: Syslog facility
+    description: Syslog facility used when logging to syslog
+  LOG_DEPRECATIONS_CHANNEL:
+    name: Deprecations log channel
+    description: Log channel used for PHP and Laravel deprecation warnings
+  TRUSTED_PROXIES:
+    name: Trusted proxies
+    description: Comma-separated IP addresses or networks trusted to provide proxy headers
+  AUTH_PROXY_ALLOWED_ORIGINS:
+    name: Allowed authentication proxy origins
+    description: Comma-separated web origins allowed to send authenticated write requests
+  PROXY_FOR_OUTGOING_REQUESTS:
+    name: Outgoing request proxy
+    description: Proxy URL used for outbound application requests
+  PROXY_HEADER_FOR_IP:
+    name: Proxy client IP header
+    description: HTTP header containing the original visitor IP address
+  HASH_DRIVER:
+    name: Password hash driver
+    description: Algorithm used to hash user passwords
+  BCRYPT_ROUNDS:
+    name: Bcrypt rounds
+    description: Number of rounds used when hashing passwords with Bcrypt
+  ARGON_MEMORY:
+    name: Argon memory
+    description: Maximum memory in kibibytes used to compute an Argon2 hash
+  ARGON_THREADS:
+    name: Argon threads
+    description: Number of threads used to compute an Argon2 hash
+  ARGON_TIME:
+    name: Argon time
+    description: Maximum time cost used to compute an Argon2 hash
+  BLOCK_OPTAUTH_IMAGELINK_FETCHING:
+    name: Block OTP image link fetching
+    description: Prevent fetching image links embedded in OTP authentication URIs
+  OTP_LOG_RETENTION:
+    name: OTP log retention
+    description: Number of days to retain OTP generation logs
+  CONTENT_SECURITY_POLICY:
+    name: Content Security Policy
+    description: Enable Content Security Policy headers
+  SESSION_DRIVER:
+    name: Session driver
+    description: Storage driver used for application sessions
+  SESSION_CONNECTION:
+    name: Session connection
+    description: Database or Redis connection used to manage sessions
+  SESSION_STORE:
+    name: Session cache store
+    description: Cache store used by cache-driven session backends
+  SESSION_TABLE:
+    name: Session table
+    description: Database table used to store sessions
+  SESSION_COOKIE:
+    name: Session cookie
+    description: Name of the cookie used to identify a session
+  SESSION_DOMAIN:
+    name: Session cookie domain
+    description: Domain for which the session cookie is available
+  SESSION_SECURE_COOKIE:
+    name: Secure session cookie
+    description: Send session cookies only over HTTPS connections
+  SESSION_ENCRYPT:
+    name: Encrypt session data
+    description: Encrypt session data before it is stored
+  OPENID_AUTHORIZE_URL:
+    name: OpenID authorize URL
+    description: Authorization endpoint used during the OpenID sign-in flow
+  OPENID_TOKEN_URL:
+    name: OpenID token URL
+    description: Token endpoint used during the OpenID sign-in flow
+  OPENID_USERINFO_URL:
+    name: OpenID user information URL
+    description: Endpoint used to retrieve the signed-in user's profile information
+  OPENID_CLIENT_ID:
+    name: OpenID client ID
+    description: Client identifier registered with the OpenID provider
+  OPENID_CLIENT_SECRET:
+    name: OpenID client secret
+    description: Secret registered with the OpenID provider
+  OPENID_HTTP_VERIFY_SSL_PEER:
+    name: OpenID SSL peer verification
+    description: Verify SSL certificates or provide a custom certificate file path
+  GITHUB_CLIENT_ID:
+    name: GitHub client ID
+    description: Client identifier registered with GitHub
+  GITHUB_CLIENT_SECRET:
+    name: GitHub client secret
+    description: Secret registered with GitHub

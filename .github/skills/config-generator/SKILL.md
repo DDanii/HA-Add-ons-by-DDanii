@@ -29,5 +29,5 @@ configuration:
     description: Enable usage of SSL on the webserver inside the app
 ```
 
-Use question marks for optional options schema and don't generate options field for them even if there is a default value.
+Use question marks for optional options schema and don't generate options field for them even if there is a default value but generate the chema field for them.
 Assing null value to option if it isn't optional and no default value is given.
