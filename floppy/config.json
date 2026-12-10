@@ -1,10 +1,9 @@
 {
    "name": "Floppy",
    "slug": "floppy",
-   "version": "0.0.2",
-   "stage": "experimental",
+   "version": "0.0.3",
    "image": "ghcr.io/ddanii/ha-app-floppy",
-   "description": "DEVELOPMENT Self-hosted media tracker and diary",
+   "description": "Self-hosted media tracker and diary",
    "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/floppy",
    "map": [
       "addon_config:rw"

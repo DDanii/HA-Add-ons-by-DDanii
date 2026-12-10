@@ -26,6 +26,7 @@ chmod +x $CONFIGPATH
 
 if [ -n "${SET_ADMIN:-}" ]; then
     python manage.py promote_superuser "$SET_ADMIN"
+    bashio::addon.option "SET_ADMIN"
 fi
 
 exec $CONFIGPATH
