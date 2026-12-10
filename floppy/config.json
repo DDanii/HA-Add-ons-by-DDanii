@@ -8,7 +8,6 @@
    "map": [
       "addon_config:rw"
    ],
-   "backup": "cold",
    "init": false,
    "options": {
       "SECRET": null

@@ -14,6 +14,11 @@
 
 It needs several start on initialization enable watchdog to do it for you.
 
+## Backup restore
+
+When restoring you need to turn on Database prepare migration.
+After that when asked for approval code, restart the app.
+
 ## Customization
 
 After the first run in the app config folder (addon_configs/57fef649_floppy) there will be a custom.sh file in witch you can add your own commands
