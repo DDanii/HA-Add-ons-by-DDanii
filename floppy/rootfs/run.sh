@@ -9,6 +9,13 @@ for KEY in "${arr[@]}"; do
     fi
 done
 
+mkdir -p /config/db
+mkdir -p /config/backups
+rm -rf /floppy/db
+rm -rf /floppy/backups
+ln -s /config/db /floppy/
+ln -s /config/backups /floppy/
+
 CONFIGPATH="/config/custom.sh"
 
 if [ ! -f $CONFIGPATH ]; then
@@ -16,5 +23,9 @@ if [ ! -f $CONFIGPATH ]; then
 fi
 
 chmod +x $CONFIGPATH
+
+if [ -n "${SET_ADMIN:-}" ]; then
+    python manage.py promote_superuser "$SET_ADMIN"
+fi
 
 exec $CONFIGPATH

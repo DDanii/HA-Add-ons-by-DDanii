@@ -41,6 +41,9 @@ configuration:
   REGISTRATION:
     name: Allow registration
     description: Allow users to register new accounts.
+  SET_ADMIN:
+    name: Promote user to superuser
+    description: Username of the account to promote to superuser on startup.
   SECRET:
     name: Django secret key
     description: >-

@@ -1,7 +1,7 @@
 {
    "name": "Floppy",
    "slug": "floppy",
-   "version": "0.0.1",
+   "version": "0.0.2",
    "stage": "experimental",
    "image": "ghcr.io/ddanii/ha-app-floppy",
    "description": "DEVELOPMENT Self-hosted media tracker and diary",
@@ -9,11 +9,13 @@
    "map": [
       "addon_config:rw"
    ],
+   "backup": "cold",
    "init": false,
    "options": {
       "SECRET": null
    },
    "schema": {
+      "SET_ADMIN": "str?",
       "ALLOWED_HOSTS": "str?",
       "ADMIN_ENABLED": "bool?",
       "DEBUG": "bool?",
@@ -39,9 +41,7 @@
    "ports_description": {
       "8000/tcp": "Web interface http"
    },
-   "ingress": true,
-   "ingress_port": 8000,
-   "ingress_stream": true,
+  "webui": "http://[HOST]:[PORT:8000]",
    "arch": [
       "amd64",
       "aarch64"

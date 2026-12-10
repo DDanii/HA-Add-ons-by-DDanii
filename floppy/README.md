@@ -11,7 +11,9 @@ This app is under development, not recommended for usage, expect nonfuctionality
 
 ## About
 
-TODO
+[Floppy](https://github.com/dannyvfilms/Floppy) is a self-hosted media tracker and diary for everything you watch, read, play, and listen to. Log what you finish, see what to pick up next, and get a yearly recap of how you spent your time. Connect Plex, Jellyfin, Emby, Pocket Casts, or Last.fm and your history fills itself in.
+
+It needs several start on initialization enable watchdog to do it for you.
 
 ## Customization
 
