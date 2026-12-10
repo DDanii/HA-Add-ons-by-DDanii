@@ -29,4 +29,9 @@ if [ -n "${SET_ADMIN:-}" ]; then
     bashio::addon.option "SET_ADMIN"
 fi
 
+if bashio::config.true 'PREPARE_MIGRATIONS'; then
+    python manage.py sqlite_startup --prepare-migrations
+    bashio::addon.option "PREPARE_MIGRATIONS"
+fi
+
 exec $CONFIGPATH

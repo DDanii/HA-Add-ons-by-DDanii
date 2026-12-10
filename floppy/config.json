@@ -1,7 +1,7 @@
 {
    "name": "Floppy",
    "slug": "floppy",
-   "version": "0.0.3",
+   "version": "0.0.5",
    "image": "ghcr.io/ddanii/ha-app-floppy",
    "description": "Self-hosted media tracker and diary",
    "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/floppy",
@@ -14,6 +14,7 @@
       "SECRET": null
    },
    "schema": {
+      "PREPARE_MIGRATIONS": "bool?",
       "SET_ADMIN": "str?",
       "ALLOWED_HOSTS": "str?",
       "ADMIN_ENABLED": "bool?",

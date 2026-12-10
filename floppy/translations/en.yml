@@ -47,9 +47,7 @@ configuration:
   SECRET:
     name: Django secret key
     description: >-
-      Required. Use a long random string. Existing installations using the
-      shipped value longstring must keep it to retain access to saved
-      integration credentials; rotate it deliberately later.
+      Required. Use a long random string.
   TMDB_API:
     name: TMDB API key
     description: API key for The Movie Database integration.
@@ -62,3 +60,6 @@ configuration:
   WEB_CONCURRENCY:
     name: Web worker concurrency
     description: Number of web workers. Set only to override automatic resource-based sizing.
+  PREPARE_MIGRATIONS:
+    name: Database prepare migration
+    description: Use it when the app asks for it, usually after restore.
