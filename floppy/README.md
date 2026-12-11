@@ -17,6 +17,7 @@ It needs several start on initialization enable watchdog to do it for you.
 ## Backup restore
 
 When restoring you need to turn on Database prepare migration.
+(If the app already running when you turn on the config it will probably not suggest to restart the app as it is detecting it as "starting" but you need to, turning the watchdog on will make the reboot after a while.)
 After that when asked for approval code, restart the app.
 
 ## Customization

@@ -1,7 +1,7 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "2.40.0.2",
+  "version": "2.40.0.3",
   "stage": "experimental",
   "image": "ghcr.io/ddanii/ha-app-coder",
   "description": "DEVELOPMENT self-hosted cloud development",
@@ -10,6 +10,10 @@
     "addon_config:rw",
     "media:rw",
     "share:rw"
+  ],
+  "backup_exclude": [
+    "/config/coderv2/postgres/bin",
+    "/config/coderv2/postgres/cache"
   ],
   "devices": [
     "/dev/fuse"
@@ -25,8 +29,7 @@
     "CODER_HTTP_ADDRESS": "0.0.0.0:7080"
   },
   "options": {
-    "INNER_DOCKERD_DATA_ROOT": "/media/coder/docker",
-    "INNER_DOCKERD_ARGS": "",
+    "INNER_DOCKERD_ARGS": "--data-root /media/coder/docker --dns 172.30.32.3 --storage-driver=overlay2",
     "CODER_AUDIT_LOGS_RETENTION": "0",
     "CODER_CONNECTION_LOGS_RETENTION": "0",
     "CODER_API_KEYS_RETENTION": "7d",
