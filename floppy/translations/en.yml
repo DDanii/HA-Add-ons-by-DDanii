@@ -5,58 +5,322 @@ configuration:
   ADMIN_ENABLED:
     name: Enable administrator account
     description: Enable Floppy's administrator account.
+  ACCOUNT_DEFAULT_HTTP_PROTOCOL:
+    name: Default HTTP protocol
+    description: Default protocol used for account URLs when SSO providers use mixed HTTP and HTTPS origins.
+  ACCOUNT_LOGOUT_REDIRECT_URL:
+    name: Account logout redirect URL
+    description: Absolute URL used to redirect users after SSO logout.
+  ANILIST_ID:
+    name: AniList client ID
+    description: Client ID for AniList integration.
+  ANILIST_SECRET:
+    name: AniList client secret
+    description: Client secret for AniList integration.
+  BASE_URL:
+    name: Base URL
+    description: Subpath where Floppy is mounted, for example /floppy.
+  BGG_API_TOKEN:
+    name: BoardGameGeek API token
+    description: API token for BoardGameGeek integration.
+  COMICVINE_API:
+    name: ComicVine API key
+    description: API key for ComicVine integration.
+  CSRF:
+    name: Trusted CSRF origins
+    description: Comma-separated trusted origins used for CSRF protection.
+  DAILY_DIGEST_HOUR:
+    name: Daily digest hour
+    description: Hour of the day, from 0 to 23, at which Floppy sends the daily digest.
+  DB_HOST:
+    name: PostgreSQL host
+    description: PostgreSQL host name. Set it to enable PostgreSQL instead of SQLite.
+  DB_NAME:
+    name: PostgreSQL database name
+    description: Name of the PostgreSQL database.
+  DB_PASSWORD:
+    name: PostgreSQL password
+    description: Password for the PostgreSQL database user.
+  DB_PORT:
+    name: PostgreSQL port
+    description: TCP port used to connect to PostgreSQL.
+  DB_SSL_CERT_MODE:
+    name: PostgreSQL certificate verification mode
+    description: Certificate verification mode used for PostgreSQL SSL connections.
+  DB_SSL_MODE:
+    name: PostgreSQL SSL mode
+    description: SSL mode used for PostgreSQL connections.
+  DB_USER:
+    name: PostgreSQL user
+    description: PostgreSQL database user name.
   DEBUG:
     name: Enable debug mode
     description: Enable Django debug mode. Keep disabled in production.
   DEMO_ACCOUNT_ENABLED:
     name: Enable demo account
     description: Provision the public demo account after database migrations.
-  FLOPPY_PORT:
-    name: Floppy listening port
-    description: Internal web server port. Update the published port to match.
+  ENV_DEBUG:
+    name: Enable environment debug logging
+    description: Run Celery with DEBUG log level in supervisord.
+  FLOPPY_APP_FULL_ACCESS:
+    name: Enable full app access
+    description: Allow full account access to the Floppy app; disable to limit it to scoped access.
+  FLOPPY_MCP_ALLOWED_HOSTS:
+    name: MCP allowed hosts
+    description: Comma-separated Host authorities accepted by the hosted MCP endpoint, including any non-standard port.
+  FLOPPY_MCP_ALLOWED_ORIGINS:
+    name: MCP allowed browser origins
+    description: Optional comma-separated browser Origins accepted by the hosted MCP endpoint.
+  FLOPPY_MCP_API_URL:
+    name: MCP API URL
+    description: Fixed Floppy API address for a source-run hosted MCP process.
+  FLOPPY_MCP_HTTP_ENABLED:
+    name: Enable hosted MCP endpoint
+    description: Start the hosted MCP endpoint at /mcp for remote agents using scoped app tokens.
+  FLOPPY_REDIS_MAXMEMORY:
+    name: Redis memory ceiling
+    description: Memory ceiling Floppy applies only when Redis has no maxmemory configured; set to 0 to leave Redis unchanged.
+  FLOPPY_RESOURCE_TIER:
+    name: Floppy resource tier
+    description: Force standard, constrained, or minimal worker sizing instead of automatic host detection.
+  GCD_PASSWORD:
+    name: Grand Comics Database password
+    description: Password for the optional Grand Comics Database account.
+  GCD_USERNAME:
+    name: Grand Comics Database username
+    description: Username for the optional Grand Comics Database account.
+  GOOGLE_BOOKS_API_KEY:
+    name: Google Books API key
+    description: API key for Google Books integration.
   GUNICORN_THREADS:
     name: Gunicorn threads
     description: Number of threads per Gunicorn worker. Set only to override automatic sizing.
+  HARDCOVER_API:
+    name: Hardcover API key
+    description: API key for Hardcover integration.
+  HEALTHCHECK_CELERY_PING_TIMEOUT:
+    name: Celery healthcheck timeout
+    description: Timeout in seconds for the Celery ping healthcheck.
   IGDB_ID:
     name: IGDB client ID
     description: Client ID for IGDB integration.
+  IGDB_NSFW:
+    name: Enable IGDB NSFW results
+    description: Include NSFW results from IGDB.
   IGDB_SECRET:
     name: IGDB client secret
     description: Client secret for IGDB integration.
   LASTFM_API_KEY:
     name: Last.fm API key
     description: API key for Last.fm integration.
+  LASTFM_POLL_INTERVAL_MINUTES:
+    name: Last.fm poll interval
+    description: Interval in minutes between Last.fm history polls.
   MAL_API:
     name: MyAnimeList client ID
     description: Client ID for MyAnimeList integration.
+  MAL_NSFW:
+    name: Enable MyAnimeList NSFW results
+    description: Include NSFW results from MyAnimeList.
+  MANGABAKA_NSFW:
+    name: Enable MangaBaka NSFW results
+    description: Include erotica and pornographic series in MangaBaka manga search results.
+  MU_NSFW:
+    name: Enable MangaUpdates NSFW results
+    description: Include NSFW results from MangaUpdates.
+  MUSICBRAINZ_URL:
+    name: MusicBrainz API URL
+    description: MusicBrainz-compatible API root, including /ws/2. Defaults to the public MusicBrainz service.
+  OPENCRITIC_API_KEY:
+    name: OpenCritic API key
+    description: Optional RapidAPI key for OpenCritic game critic scores.
   PGID:
     name: Group ID
     description: Numeric group ID used for file ownership.
+  PLEX_CLIENT_IDENTIFIER:
+    name: Plex client identifier
+    description: Stable client identifier used for Plex integration.
+  PLEX_DEVICE:
+    name: Plex device name
+    description: Device name reported to Plex.
+  PLEX_HISTORY_MAX_ITEMS:
+    name: Plex history maximum items
+    description: Maximum number of Plex history items to process.
+  PLEX_HISTORY_PAGE_SIZE:
+    name: Plex history page size
+    description: Number of Plex history items requested per page.
+  PLEX_PLATFORM:
+    name: Plex platform
+    description: Platform name reported to Plex.
+  PLEX_PLATFORM_VERSION:
+    name: Plex platform version
+    description: Platform version reported to Plex.
+  PLEX_PRODUCT:
+    name: Plex product name
+    description: Product name reported to Plex.
+  PLEX_SECTIONS_TTL_HOURS:
+    name: Plex sections cache TTL
+    description: Number of hours before cached Plex sections are refreshed.
+  PLEX_SSL_VERIFY:
+    name: Verify Plex SSL certificates
+    description: Verify SSL certificates when connecting to Plex.
+  POCKETCASTS_DEBUG_UUID:
+    name: Pocket Casts debug UUID
+    description: UUID used for Pocket Casts debug inference.
+  POCKETCASTS_INFER_DEBUG:
+    name: Enable Pocket Casts debug inference
+    description: Enable Pocket Casts debug inference.
+  PODCASTINDEX_API_KEY:
+    name: Podcast Index API key
+    description: API key for optional Podcast Index podcast search; configure it with the API secret.
+  PODCASTINDEX_API_SECRET:
+    name: Podcast Index API secret
+    description: API secret for optional Podcast Index podcast search; configure it with the API key.
   PUID:
     name: User ID
     description: Numeric user ID used for file ownership.
+  REDIRECT_LOGIN_TO_SSO:
+    name: Redirect login to SSO
+    description: Automatically redirect login when only one SSO provider is configured.
   REDIS_URL:
     name: Redis URL
     description: Connection URL for the Redis server used by Floppy.
+  REDIS_CACHE_URL:
+    name: Redis cache URL
+    description: Redis service used for the Django cache and cached sessions. Defaults to REDIS_URL.
+  CELERY_BROKER_URL:
+    name: Celery broker URL
+    description: Redis service used for queued Celery work. Defaults to REDIS_URL.
+  CELERY_RESULT_BACKEND:
+    name: Celery result backend URL
+    description: Redis service used for Celery task results. Defaults to REDIS_URL.
+  REDIS_ADMIN_URL:
+    name: Redis administration URL
+    description: Redis service Floppy can tune with CONFIG. Defaults to REDIS_CACHE_URL, then REDIS_URL.
+  REDIS_PREFIX:
+    name: Redis key prefix
+    description: Prefix used to isolate Floppy keys and Celery queues in Redis.
   REGISTRATION:
     name: Allow registration
     description: Allow users to register new accounts.
+  ROTTEN_TOMATOES:
+    name: Enable Rotten Tomatoes links and scores
+    description: Show Rotten Tomatoes link chips and Tomatometer pills on supported media pages.
+  RT_TITLE_MATCH_THRESHOLD:
+    name: Rotten Tomatoes title match threshold
+    description: Minimum title similarity from 0 to 1 required to use a Rotten Tomatoes search result.
+  RUNTIME_POPULATION_DISABLED:
+    name: Disable runtime population
+    description: Disable automatic runtime and metadata population tasks.
+  RUNTIME_POPULATION_ON_STARTUP:
+    name: Run runtime population on startup
+    description: Run guarded runtime population tasks after startup.
+  SEERR_GLOBAL_WEBHOOK_SECRET:
+    name: Seerr global webhook secret
+    description: Shared secret for the Seerr global webhook endpoint.
   SET_ADMIN:
     name: Promote user to superuser
     description: Username of the account to promote to superuser on startup.
+  SIMKL_ID:
+    name: Simkl client ID
+    description: Client ID for Simkl integration.
+  SIMKL_SECRET:
+    name: Simkl client secret
+    description: Client secret for Simkl integration.
+  SOCIAL_PROVIDERS:
+    name: Social authentication providers
+    description: Comma-separated Django allauth provider modules.
+  SOCIALACCOUNT_PROVIDERS:
+    name: Social account provider configuration
+    description: JSON configuration for Django allauth social providers.
+  SOCIALACCOUNT_ONLY:
+    name: Require social authentication
+    description: Disable local username and password authentication.
+  SQLITE_BUSY_TIMEOUT_SECONDS:
+    name: SQLite busy timeout
+    description: Seconds SQLite waits for a busy database lock before returning an error.
+  SQLITE_JOURNAL_MODE:
+    name: SQLite journal mode
+    description: SQLite journaling mode used by the application.
+  SQLITE_SYNCHRONOUS:
+    name: SQLite synchronous mode
+    description: SQLite disk synchronization mode.
+  STEAM_API_KEY:
+    name: Steam API key
+    description: API key for Steam integration.
+  STEAMGRIDDB_API_KEY:
+    name: SteamGridDB API key
+    description: Optional API key for game logos and background art from SteamGridDB.
+  THEGAMESDB_API_KEY:
+    name: TheGamesDB API key
+    description: Optional API key for clear logos and fanart from TheGamesDB.
+  SCREENSCRAPER_DEV_ID:
+    name: ScreenScraper developer ID
+    description: Application developer ID for ScreenScraper metadata.
+  SCREENSCRAPER_DEV_PASSWORD:
+    name: ScreenScraper developer password
+    description: Application developer password for ScreenScraper metadata.
+  SCREENSCRAPER_SOFTNAME:
+    name: ScreenScraper software name
+    description: Application software name registered with ScreenScraper.
+  SCREENSCRAPER_SSID:
+    name: ScreenScraper username
+    description: Optional ScreenScraper member account username for higher request limits.
+  SCREENSCRAPER_SSPASSWORD:
+    name: ScreenScraper password
+    description: Optional ScreenScraper member account password for higher request limits.
   SECRET:
     name: Django secret key
     description: >-
       Required. Use a long random string.
+  TMDB_LANG:
+    name: TMDB language
+    description: Language code used for TMDB metadata requests.
   TMDB_API:
     name: TMDB API key
     description: API key for The Movie Database integration.
+  TMDB_NSFW:
+    name: Enable TMDB NSFW results
+    description: Include NSFW results from The Movie Database.
+  TRAKT_API:
+    name: Trakt client ID
+    description: Client ID for Trakt integration.
+  TRAKT_API_SECRET:
+    name: Trakt client secret
+    description: Client secret for Trakt integration.
   TVDB_API_KEY:
     name: TVDB API key
     description: API key for TheTVDB integration.
+  TVDB_PIN:
+    name: TVDB subscriber PIN
+    description: Subscriber PIN used with a TVDB API key.
+  VNDB_NSFW:
+    name: Show explicit VNDB content
+    description: Show explicit and unrated VNDB cover art and sexual-content tags.
+  WETRAKR_CLIENT_ID:
+    name: WeTrakr application key
+    description: Optional WeTrakr key for sending plays, statuses, and ratings.
   TZ:
     name: Time zone
     description: Container time zone in IANA format, for example Europe/Berlin.
+  TRACK_TIME:
+    name: Enable time tracking
+    description: Enable media time tracking features.
+  URLS:
+    name: Public origins
+    description: Comma-separated public origins used to configure allowed hosts and CSRF origins.
+  USE_X_FORWARDED:
+    name: Use all forwarded headers
+    description: Enable forwarded protocol, host, and port handling.
+  USE_X_FORWARDED_HOST:
+    name: Use forwarded host
+    description: Trust the X-Forwarded-Host header behind a reverse proxy.
+  USE_X_FORWARDED_PORT:
+    name: Use forwarded port
+    description: Trust the X-Forwarded-Port header behind a reverse proxy.
+  USE_X_FORWARDED_PROTO:
+    name: Use forwarded protocol
+    description: Trust the X-Forwarded-Proto header behind a reverse proxy.
   WEB_CONCURRENCY:
     name: Web worker concurrency
     description: Number of web workers. Set only to override automatic resource-based sizing.
