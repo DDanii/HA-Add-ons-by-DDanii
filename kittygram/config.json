@@ -1,7 +1,7 @@
 {
    "name": "Kittygram",
    "slug": "kittygram",
-   "version": "2026.11.8",
+   "version": "2026.12.11",
    "image": "ghcr.io/ddanii/ha-app-kittygram",
    "description": "Kittygram is an Instagram frontend",
    "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/kittygram",
