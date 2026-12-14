@@ -2,5 +2,7 @@
   "repository": "DDanii/HA-Add-ons-by-DDanii",
   "slug": "floppy",
   "source": "github",
-  "upstream_repo": "dannyvfilms/floppy"
+  "upstream_repo": "dannyvfilms/floppy",
+  "upstream_version": "26.12.10",
+  "last_update": "2026-12-14"
 }
