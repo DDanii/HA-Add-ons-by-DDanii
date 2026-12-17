@@ -3,7 +3,7 @@
   "slug": "coder",
   "version": "2.40.1.1",
   "image": "ghcr.io/ddanii/ha-app-coder",
-  "description": "self-hosted cloud ",
+  "description": "self-hosted cloud development",
   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/coder",
   "map": [
     "addon_config:rw",

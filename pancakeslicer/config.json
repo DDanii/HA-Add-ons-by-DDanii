@@ -1,0 +1,39 @@
+{
+   "name": "PancakeSlicer",
+   "slug": "pancakeslicer",
+   "version": "0.0.1",
+   "stage": "experimental",
+   "image": "ghcr.io/ddanii/ha-app-pancakeslicer",
+   "description": "DEVELOPMENT Self-hostable and Non-planar 3D Printer Slicer",
+   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/pancakeslicer",
+   "map": [
+      "addon_config:rw"
+   ],
+   "backup_exclude": [
+      "/data/jobs/stage-cache"
+   ],
+   "init": false,
+   "options": {
+      "ssl": false,
+      "certfile": "fullchain.pem",
+      "keyfile": "privkey.pem"
+   },
+   "schema": {
+      "ssl": "bool",
+      "certfile": "str",
+      "keyfile": "str"
+   },
+   "ports": {
+      "6868/tcp": 6868
+   },
+   "ports_description": {
+      "6868/tcp": "Web interface http"
+   },
+   "ingress": true,
+   "ingress_port": 6868,
+   "ingress_stream": true,
+   "arch": [
+      "amd64",
+      "aarch64"
+   ]
+}
