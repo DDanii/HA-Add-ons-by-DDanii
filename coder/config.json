@@ -1,10 +1,9 @@
 {
   "name": "Coder",
   "slug": "coder",
-  "version": "2.40.1",
-  "stage": "experimental",
+  "version": "2.40.1.1",
   "image": "ghcr.io/ddanii/ha-app-coder",
-  "description": "DEVELOPMENT self-hosted cloud development",
+  "description": "self-hosted cloud ",
   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/coder",
   "map": [
     "addon_config:rw",
@@ -130,7 +129,6 @@
     "CODER_CONFIG_DIR": "/config/coderv2"
   },
   "schema": {
-    "INNER_DOCKERD_DATA_ROOT": "str",
     "INNER_DOCKERD_ARGS": "str",
     "CODER_ACCESS_URL": "url?",
     "CODER_AUDIT_LOGS_RETENTION": "str",

@@ -69,6 +69,52 @@ dockerd $INNER_DOCKERD_ARGS &
 
 adduser coder docker
 
+# ============================================================
+# Container save/restore: remembers what was running when the
+# add-on stopped, and restarts exactly those at next boot.
+# Place: RESTORE part early (before dockerd start) — SAVE part
+# registered as a trap so it fires on add-on shutdown.
+# ============================================================
+
+CONTAINER_LIST=/config/running-containers.lst
+
+# ---------- SAVE (runs on SIGTERM/SIGINT = add-on stopping) ----------
+save_running_containers() {
+    # only if the daemon is actually alive to ask
+    if docker info >/dev/null 2>&1; then
+        # running container IDs, one per line
+        docker ps -q > "$CONTAINER_LIST.tmp" 2>/dev/null
+        mv "$CONTAINER_LIST.tmp" "$CONTAINER_LIST"
+        echo "[run.sh] saved $(wc -l < "$CONTAINER_LIST") running containers"
+    else
+        echo "[run.sh] dockerd not running at shutdown; list not updated"
+    fi
+}
+
+trap save_running_containers TERM INT
+
+# ---------- RESTORE (runs at boot, BEFORE dockerd — but needs dockerd,
+# ---------- so in practice place this AFTER dockerd has started) ------
+restore_containers() {
+    [ -f "$CONTAINER_LIST" ] || { echo "[run.sh] no saved list; skipping restore"; return; }
+    for cid in $(cat "$CONTAINER_LIST"); do
+        # start only if it exists and isn't already running (idempotent)
+        state=$(docker inspect -f '{{.State.Status}}' "$cid" 2>/dev/null)
+        case "$state" in
+            running)  echo "[run.sh] $cid already running" ;;
+            exited|created) docker start "$cid" >/dev/null 2>&1 \
+                && echo "[run.sh] restored $cid" \
+                || echo "[run.sh] WARN: failed to start $cid" ;;
+            *) echo "[run.sh] $cid gone (state: ${state:-absent}); skipping" ;;
+        esac
+    done
+}
+
 chown -R 1000:1000 /config
 
-exec $CONFIGPATH
+until docker info >/dev/null 2>&1; do sleep 1; done
+restore_containers
+
+
+exec $CONFIGPATH &
+wait $!
