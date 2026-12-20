@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io/ioutil"
@@ -17,14 +18,29 @@ func main() {
 	}
 
 	// Step 2: Unmarshal JSON into a map
-	var envVars map[string]string
-	if err := json.Unmarshal(data, &envVars); err != nil {
+	var options map[string]json.RawMessage
+	if err := json.Unmarshal(data, &options); err != nil {
 		fmt.Printf("Error parsing JSON: %v\n", err)
 		os.Exit(1)
 	}
 
 	// Step 3: Set environment variables
-	for key, value := range envVars {
+	for key, rawValue := range options {
+		rawValue = bytes.TrimSpace(rawValue)
+		var value string
+		switch rawValue[0] {
+		case '"':
+			if err := json.Unmarshal(rawValue, &value); err != nil {
+				fmt.Printf("Error parsing option %s: %v\n", key, err)
+				os.Exit(1)
+			}
+		case '{', '[', 'n':
+			fmt.Printf("Error parsing option %s: expected a string, number, or boolean\n", key)
+			os.Exit(1)
+		default:
+			value = string(rawValue)
+		}
+
 		if err := os.Setenv(key, value); err != nil {
 			fmt.Printf("Error setting env var %s: %v\n", key, err)
 		}

@@ -1,7 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "platformAutomerge": true,
   "packageRules": [
+    {
+      "description": "Automerge Renovate updates",
+      "matchPackageNames": ["*"],
+      "automerge": true
+    },
+    {
+      "description": "Update Go builder images",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["golang"],
+      "versioning": "docker",
+      "groupName": "Go builder images"
+    },
     {
       "description": "Schedule Kittygram updates for Monday mornings",
       "matchPackageNames": ["kittygram"],
