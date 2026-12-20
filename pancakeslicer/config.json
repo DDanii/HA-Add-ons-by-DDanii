@@ -1,7 +1,7 @@
 {
    "name": "PancakeSlicer",
    "slug": "pancakeslicer",
-   "version": "0.0.4",
+   "version": "0.0.5",
    "stage": "experimental",
    "image": "ghcr.io/ddanii/ha-app-pancakeslicer",
    "description": "DEVELOPMENT Self-hostable and Non-planar 3D Printer Slicer",
@@ -14,14 +14,16 @@
    ],
    "init": false,
    "options": {
-      "ssl": false,
-      "certfile": "fullchain.pem",
-      "keyfile": "privkey.pem"
+      "ORCA_WEB_PRINTER_NETWORK": "lan",
+      "ORCA_WEB_MAX_JOBS": 2,
+      "PANCAKE_STAGE_CACHE_MAX_MB": 1024
    },
    "schema": {
-      "ssl": "bool",
-      "certfile": "str",
-      "keyfile": "str"
+      "ORCA_WEB_BEARER_TOKEN": "password?",
+      "ORCA_WEB_PRINTER_NETWORK": "str",
+      "ORCA_WEB_MAX_JOBS": "int(1,)",
+      "ORCA_WEB_TRUSTED_PROXIES": "str?",
+      "PANCAKE_STAGE_CACHE_MAX_MB": "int(1,)"
    },
    "ports": {
       "6868/tcp": 6868
