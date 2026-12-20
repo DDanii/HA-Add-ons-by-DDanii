@@ -2,30 +2,29 @@
 ARG BUILD_ARCH
 ARG BUILD_VERSION
 
+FROM golang:1.23.4-alpine3.19 AS build
+
+WORKDIR /app
+
+COPY rootfs/ .
+
+RUN go mod init launcher
+
+RUN go mod tidy
+
+RUN go mod download
+
+ENV CGO_ENABLED=0 GOOS=linux GOARCH=$BUILD_ARCH
+
+RUN go build -o launcher
+
 FROM zimengxiong/pancakeslicer
-ARG BUILD_ARCH
+
+COPY --from=build /app/launcher /launcher
 
 USER root
 
-RUN apt-get update; apt-get install -y jq bash wget tar curl sudo
-
-RUN mkdir -p /tmp/bashio && \
-    wget -q -O - "https://github.com/hassio-addons/bashio/archive/refs/tags/v0.17.5.tar.gz" | \
-    tar -xzf - --strip 1 -C /tmp/bashio && \
-    mv /tmp/bashio/lib /usr/lib/bashio && \
-    ln -s /usr/lib/bashio/bashio /usr/bin/bashio && \
-    rm -rf /tmp/bashio \
-    \
-    && wget -q -O /usr/bin/tempio \
-    "https://github.com/home-assistant/tempio/releases/download/2026.05.0/tempio_$BUILD_ARCH" \
-    && chmod a+x /usr/bin/tempio
-
-COPY rootfs/ /
-
-RUN chmod a+x /run.sh
-RUN chmod a+x /custom.sh
-
-ENTRYPOINT /run.sh
+CMD ["/launcher"]
 
 LABEL \
     io.hass.arch="${BUILD_ARCH}" \
