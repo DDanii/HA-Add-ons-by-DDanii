@@ -22,7 +22,7 @@ FROM zimengxiong/pancakeslicer
 
 COPY --from=build /app/launcher /launcher
 
-CMD ["/launcher"]
+ENTRYPOINT ["/launcher"]
 
 LABEL \
     io.hass.arch="${BUILD_ARCH}" \
