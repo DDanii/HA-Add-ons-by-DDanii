@@ -22,8 +22,6 @@ FROM zimengxiong/pancakeslicer
 
 COPY --from=build /app/launcher /launcher
 
-USER root
-
 CMD ["/launcher"]
 
 LABEL \
