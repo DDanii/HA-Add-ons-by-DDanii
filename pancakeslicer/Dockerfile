@@ -22,6 +22,8 @@ FROM zimengxiong/pancakeslicer
 
 COPY --from=build /app/launcher /launcher
 
+USER 0:0
+
 ENTRYPOINT ["/launcher"]
 
 LABEL \
