@@ -1,6 +1,6 @@
 {
   "name": "SearXNG",
-  "version": "2026.12.12-782b59810",
+  "version": "2026.12.20-a2522c85b",
   "slug": "searxng",
   "image": "ghcr.io/ddanii/ha-app-searxng",
   "description": "SearXNG is a metasearch engine.",
