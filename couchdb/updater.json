@@ -3,6 +3,6 @@
   "slug": "couchdb",
   "source": "dockerhub",
   "upstream_repo": "library/couchdb",
-  "upstream_version": "3.5.3-nouveau",
-  "last_update": "2026-10-19"
+  "upstream_version": "3.5.4-nouveau",
+  "last_update": "2026-12-21"
 }
