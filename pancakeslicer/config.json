@@ -22,6 +22,7 @@
       "ORCA_WEB_BEARER_TOKEN": "password?",
       "ORCA_WEB_PRINTER_NETWORK": "str",
       "ORCA_WEB_MAX_JOBS": "int(1,)",
+      "ORCA_WEB_ALLOWED_HOSTS": "str?",
       "ORCA_WEB_TRUSTED_PROXIES": "str?",
       "PANCAKE_STAGE_CACHE_MAX_MB": "int(1,)"
    },
@@ -31,9 +32,7 @@
    "ports_description": {
       "6868/tcp": "Web interface http"
    },
-   "ingress": true,
-   "ingress_port": 6868,
-   "ingress_stream": true,
+  "webui": "http://[HOST]:[PORT:6868]",
    "arch": [
       "amd64",
       "aarch64"

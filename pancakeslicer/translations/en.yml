@@ -4,10 +4,13 @@ configuration:
     description: Shared bearer token required on mutating requests. Set this whenever the server is reachable outside your LAN.
   ORCA_WEB_PRINTER_NETWORK:
     name: Printer network access
-    description: Allowed destinations for printer connections and direct send: lan for private IPv4 and IPv6 ranges, off, or comma-separated CIDRs and hostnames.
+    description: "Allowed destinations for printer connections and direct send: lan for private IPv4 and IPv6 ranges, off, or comma-separated CIDRs and hostnames."
   ORCA_WEB_MAX_JOBS:
     name: Maximum concurrent slicing jobs
     description: Maximum concurrent C++ slicing jobs. Extra requests wait in a fair queue.
+  ORCA_WEB_ALLOWED_HOSTS:
+    name: Allowed host names
+    description: Comma-separated host names accepted in Host and Origin headers, for example slicer.example.com.
   ORCA_WEB_TRUSTED_PROXIES:
     name: Trusted proxies
     description: Proxy CIDRs whose X-Forwarded-For header is trusted.

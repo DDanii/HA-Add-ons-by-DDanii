@@ -11,11 +11,7 @@ This app is under development, not recommended for usage, expect nonfuctionality
 
 ## About
 
-TODO
-
-## Customization
-
-After the first run in the app config folder (addon_configs/57fef649_pancakeslicer) there will be a custom.sh file in witch you can add your own commands
+[PancakeSlicer](https://github.com/ZimengXiong/PancakeSlicer) is a Self-hostable and Non-planar 3D Printer Slicer with a native web UI built on the OrcaSlicer C++ engine.
 
 ## Support
 
