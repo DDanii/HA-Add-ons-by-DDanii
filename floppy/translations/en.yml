@@ -29,6 +29,9 @@ configuration:
   CSRF:
     name: Trusted CSRF origins
     description: Comma-separated trusted origins used for CSRF protection.
+  CSRF_COOKIE_SECURE:
+    name: Enable secure CSRF cookies
+    description: Send CSRF cookies with the Secure attribute.
   DAILY_DIGEST_HOUR:
     name: Daily digest hour
     description: Hour of the day, from 0 to 23, at which Floppy sends the daily digest.
@@ -56,6 +59,18 @@ configuration:
   DEBUG:
     name: Enable debug mode
     description: Enable Django debug mode. Keep disabled in production.
+  DB_SNAPSHOT_ENABLED:
+    name: Enable scheduled database snapshots
+    description: Automatically create database snapshots on a daily schedule.
+  DB_SNAPSHOT_HOUR:
+    name: Database snapshot hour
+    description: Hour of the day, from 0 to 23, at which Floppy creates a database snapshot.
+  DB_SNAPSHOT_MINUTE:
+    name: Database snapshot minute
+    description: Minute of the hour, from 0 to 59, at which Floppy creates a database snapshot.
+  DB_SNAPSHOT_RETENTION_COUNT:
+    name: Database snapshot retention count
+    description: Number of database snapshots to retain.
   DEMO_ACCOUNT_ENABLED:
     name: Enable demo account
     description: Provision the public demo account after database migrations.
@@ -116,6 +131,12 @@ configuration:
   LASTFM_POLL_INTERVAL_MINUTES:
     name: Last.fm poll interval
     description: Interval in minutes between Last.fm history polls.
+  LOCAL_ARCHIVE:
+    name: Enable local media archive
+    description: Archive media files in the local add-on storage.
+  LOCAL_ARCHIVE_BATCH_SIZE:
+    name: Local archive batch size
+    description: Number of media items processed in each local archive batch.
   MAL_API:
     name: MyAnimeList client ID
     description: Client ID for MyAnimeList integration.
@@ -215,45 +236,6 @@ configuration:
   RUNTIME_POPULATION_ON_STARTUP:
     name: Run runtime population on startup
     description: Run guarded runtime population tasks after startup.
-  SEERR_GLOBAL_WEBHOOK_SECRET:
-    name: Seerr global webhook secret
-    description: Shared secret for the Seerr global webhook endpoint.
-  SET_ADMIN:
-    name: Promote user to superuser
-    description: Username of the account to promote to superuser on startup.
-  SIMKL_ID:
-    name: Simkl client ID
-    description: Client ID for Simkl integration.
-  SIMKL_SECRET:
-    name: Simkl client secret
-    description: Client secret for Simkl integration.
-  SOCIAL_PROVIDERS:
-    name: Social authentication providers
-    description: Comma-separated Django allauth provider modules.
-  SOCIALACCOUNT_PROVIDERS:
-    name: Social account provider configuration
-    description: JSON configuration for Django allauth social providers.
-  SOCIALACCOUNT_ONLY:
-    name: Require social authentication
-    description: Disable local username and password authentication.
-  SQLITE_BUSY_TIMEOUT_SECONDS:
-    name: SQLite busy timeout
-    description: Seconds SQLite waits for a busy database lock before returning an error.
-  SQLITE_JOURNAL_MODE:
-    name: SQLite journal mode
-    description: SQLite journaling mode used by the application.
-  SQLITE_SYNCHRONOUS:
-    name: SQLite synchronous mode
-    description: SQLite disk synchronization mode.
-  STEAM_API_KEY:
-    name: Steam API key
-    description: API key for Steam integration.
-  STEAMGRIDDB_API_KEY:
-    name: SteamGridDB API key
-    description: Optional API key for game logos and background art from SteamGridDB.
-  THEGAMESDB_API_KEY:
-    name: TheGamesDB API key
-    description: Optional API key for clear logos and fanart from TheGamesDB.
   SCREENSCRAPER_DEV_ID:
     name: ScreenScraper developer ID
     description: Application developer ID for ScreenScraper metadata.
@@ -300,6 +282,9 @@ configuration:
   WETRAKR_CLIENT_ID:
     name: WeTrakr application key
     description: Optional WeTrakr key for sending plays, statuses, and ratings.
+  YOUTUBE_API_KEY:
+    name: YouTube API key
+    description: API key used for YouTube integration.
   TZ:
     name: Time zone
     description: Container time zone in IANA format, for example Europe/Berlin.
@@ -327,3 +312,54 @@ configuration:
   PREPARE_MIGRATIONS:
     name: Database prepare migration
     description: Use it when the app asks for it, usually after restore.
+  FLOPPY_SQLITE_ADMISSION_TIMEOUT:
+    name: SQLite admission timeout
+    description: Seconds SQLite waits before rejecting a database admission request.
+  FLOPPY_SQLITE_AUTO_SNAPSHOT:
+    name: Enable automatic SQLite snapshots
+    description: Automatically create SQLite database snapshots before risky operations.
+  FLOPPY_SQLITE_CONFLICT_ACTION:
+    name: SQLite conflict action
+    description: Action used when SQLite encounters a database conflict.
+  SEERR_GLOBAL_WEBHOOK_SECRET:
+    name: Seerr global webhook secret
+    description: Shared secret for the Seerr global webhook endpoint.
+  SESSION_COOKIE_SECURE:
+    name: Enable secure session cookies
+    description: Send session cookies with the Secure attribute.
+  SET_ADMIN:
+    name: Promote user to superuser
+    description: Username of the account to promote to superuser on startup.
+  SIMKL_ID:
+    name: Simkl client ID
+    description: Client ID for Simkl integration.
+  SIMKL_SECRET:
+    name: Simkl client secret
+    description: Client secret for Simkl integration.
+  SOCIAL_PROVIDERS:
+    name: Social authentication providers
+    description: Comma-separated Django allauth provider modules.
+  SOCIALACCOUNT_PROVIDERS:
+    name: Social account provider configuration
+    description: JSON configuration for Django allauth social providers.
+  SOCIALACCOUNT_ONLY:
+    name: Require social authentication
+    description: Disable local username and password authentication.
+  SQLITE_BUSY_TIMEOUT_SECONDS:
+    name: SQLite busy timeout
+    description: Seconds SQLite waits for a busy database lock before returning an error.
+  SQLITE_JOURNAL_MODE:
+    name: SQLite journal mode
+    description: SQLite journaling mode used by the application.
+  SQLITE_SYNCHRONOUS:
+    name: SQLite synchronous mode
+    description: SQLite disk synchronization mode.
+  STEAM_API_KEY:
+    name: Steam API key
+    description: API key for Steam integration.
+  STEAMGRIDDB_API_KEY:
+    name: SteamGridDB API key
+    description: Optional API key for game logos and background art from SteamGridDB.
+  THEGAMESDB_API_KEY:
+    name: TheGamesDB API key
+    description: Optional API key for clear logos and fanart from TheGamesDB.
