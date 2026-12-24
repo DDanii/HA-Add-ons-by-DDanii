@@ -41,6 +41,168 @@ configuration:
   CODER_EXTERNAL_AUTH_GITHUB_DEFAULT_PROVIDER_ENABLE:
     name: "External auth GitHub default provider enable"
     description: "Enable the default GitHub external auth provider managed by Coder."
+  CODER_EXTERNAL_AUTH_0_ID:
+    name: "External auth 0 ID"
+    description: "Identifier for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_TYPE:
+    name: "External auth 0 type"
+    description: "Provider type for external authentication provider 0, such as github."
+  CODER_EXTERNAL_AUTH_0_CLIENT_ID:
+    name: "External auth 0 client ID"
+    description: "OAuth client ID for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_CLIENT_SECRET:
+    name: "External auth 0 client secret"
+    description: "OAuth client secret for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_REGEX:
+    name: "External auth 0 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_AUTH_URL:
+    name: "External auth 0 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_TOKEN_URL:
+    name: "External auth 0 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_REVOKE_URL:
+    name: "External auth 0 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_0_VALIDATE_URL:
+    name: "External auth 0 validation URL"
+    description: "URL used to validate the access token for external authentication provider 0."
+  CODER_EXTERNAL_AUTH_1_ID:
+    name: "External auth 1 ID"
+    description: "Identifier for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_TYPE:
+    name: "External auth 1 type"
+    description: "Provider type for external authentication provider 1, such as github."
+  CODER_EXTERNAL_AUTH_1_CLIENT_ID:
+    name: "External auth 1 client ID"
+    description: "OAuth client ID for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_CLIENT_SECRET:
+    name: "External auth 1 client secret"
+    description: "OAuth client secret for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_REGEX:
+    name: "External auth 1 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_AUTH_URL:
+    name: "External auth 1 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_TOKEN_URL:
+    name: "External auth 1 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_REVOKE_URL:
+    name: "External auth 1 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_1_VALIDATE_URL:
+    name: "External auth 1 validation URL"
+    description: "URL used to validate the access token for external authentication provider 1."
+  CODER_EXTERNAL_AUTH_2_ID:
+    name: "External auth 2 ID"
+    description: "Identifier for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_TYPE:
+    name: "External auth 2 type"
+    description: "Provider type for external authentication provider 2, such as github."
+  CODER_EXTERNAL_AUTH_2_CLIENT_ID:
+    name: "External auth 2 client ID"
+    description: "OAuth client ID for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_CLIENT_SECRET:
+    name: "External auth 2 client secret"
+    description: "OAuth client secret for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_REGEX:
+    name: "External auth 2 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_AUTH_URL:
+    name: "External auth 2 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_TOKEN_URL:
+    name: "External auth 2 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_REVOKE_URL:
+    name: "External auth 2 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_2_VALIDATE_URL:
+    name: "External auth 2 validation URL"
+    description: "URL used to validate the access token for external authentication provider 2."
+  CODER_EXTERNAL_AUTH_3_ID:
+    name: "External auth 3 ID"
+    description: "Identifier for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_TYPE:
+    name: "External auth 3 type"
+    description: "Provider type for external authentication provider 3, such as github."
+  CODER_EXTERNAL_AUTH_3_CLIENT_ID:
+    name: "External auth 3 client ID"
+    description: "OAuth client ID for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_CLIENT_SECRET:
+    name: "External auth 3 client secret"
+    description: "OAuth client secret for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_REGEX:
+    name: "External auth 3 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_AUTH_URL:
+    name: "External auth 3 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_TOKEN_URL:
+    name: "External auth 3 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_REVOKE_URL:
+    name: "External auth 3 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_3_VALIDATE_URL:
+    name: "External auth 3 validation URL"
+    description: "URL used to validate the access token for external authentication provider 3."
+  CODER_EXTERNAL_AUTH_4_ID:
+    name: "External auth 4 ID"
+    description: "Identifier for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_TYPE:
+    name: "External auth 4 type"
+    description: "Provider type for external authentication provider 4, such as github."
+  CODER_EXTERNAL_AUTH_4_CLIENT_ID:
+    name: "External auth 4 client ID"
+    description: "OAuth client ID for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_CLIENT_SECRET:
+    name: "External auth 4 client secret"
+    description: "OAuth client secret for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_REGEX:
+    name: "External auth 4 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_AUTH_URL:
+    name: "External auth 4 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_TOKEN_URL:
+    name: "External auth 4 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_REVOKE_URL:
+    name: "External auth 4 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_4_VALIDATE_URL:
+    name: "External auth 4 validation URL"
+    description: "URL used to validate the access token for external authentication provider 4."
+  CODER_EXTERNAL_AUTH_5_ID:
+    name: "External auth 5 ID"
+    description: "Identifier for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_TYPE:
+    name: "External auth 5 type"
+    description: "Provider type for external authentication provider 5, such as github."
+  CODER_EXTERNAL_AUTH_5_CLIENT_ID:
+    name: "External auth 5 client ID"
+    description: "OAuth client ID for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_CLIENT_SECRET:
+    name: "External auth 5 client secret"
+    description: "OAuth client secret for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_REGEX:
+    name: "External auth 5 domain regex"
+    description: "Regular expression matching the domains supported by external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_AUTH_URL:
+    name: "External auth 5 authorization URL"
+    description: "OAuth authorization endpoint URL for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_TOKEN_URL:
+    name: "External auth 5 token URL"
+    description: "OAuth token endpoint URL for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_REVOKE_URL:
+    name: "External auth 5 revoke URL"
+    description: "OAuth token revocation endpoint URL for external authentication provider 5."
+  CODER_EXTERNAL_AUTH_5_VALIDATE_URL:
+    name: "External auth 5 validation URL"
+    description: "URL used to validate the access token for external authentication provider 5."
   CODER_EXTERNAL_TOKEN_ENCRYPTION_KEYS:
     name: "External token encryption keys"
     description: "Encrypt OIDC and Git authentication tokens with AES-256-GCM in the database. The value must be a comma-separated list of base64-encoded keys. Each key, when base64-decoded, must be exactly 32 bytes in length. The first key will be used to encrypt new values. Subsequent keys will be used as a fallback when decrypting. During normal operation it is recommended to only set one key unless you are in the process of rotating keys with the `coder server dbcrypt rotate` command."
