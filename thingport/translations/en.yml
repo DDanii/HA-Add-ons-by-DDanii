@@ -1,0 +1,67 @@
+configuration:
+  PUID:
+    name: PUID
+    description: User ID used by Thingport processes
+  PGID:
+    name: PGID
+    description: Group ID used by Thingport processes
+  DATABASE_URL:
+    name: Database URL
+    description: PostgreSQL connection URL used by Thingport
+  FILE_STORAGE:
+    name: File storage directory
+    description: Directory where Thingport stores uploaded files and models
+  API_PORT:
+    name: API port
+    description: Port used by the Thingport backend API
+  PUBLIC_URL:
+    name: Public URL
+    description: Optional public URL used by Thingport when generating links
+  CORS_ORIGINS:
+    name: CORS origins
+    description: Optional comma-separated origins allowed to access Thingport
+  AUTH_SECRET:
+    name: Authentication secret
+    description: Secret used to sign user authentication tokens
+  AUTH_TOKEN_TTL:
+    name: Authentication token lifetime
+    description: Lifetime of authentication tokens in seconds
+  SHUTDOWN_GRACE_MS:
+    name: Shutdown grace period
+    description: Time in milliseconds allowed for Thingport tasks to finish during shutdown
+  UPLOAD_MAX_MB:
+    name: Maximum upload size
+    description: Maximum upload size in megabytes
+  TZ:
+    name: Time zone
+    description: Time zone used by Thingport and its services
+  FLARESOLVERR_URL:
+    name: FlareSolverr URL
+    description: Optional URL of the FlareSolverr API
+  FLARESOLVERR_REQUIRE_HTTPS:
+    name: Require HTTPS for FlareSolverr
+    description: Require HTTPS when Thingport communicates with FlareSolverr
+  LOG_LEVEL:
+    name: Log level
+    description: Backend logging level
+  LOG_FORMAT:
+    name: Log format
+    description: Format used for backend log output
+  SMTP_HOST:
+    name: SMTP host
+    description: Optional SMTP server hostname; leave blank to disable email verification on registration
+  SMTP_PORT:
+    name: SMTP port
+    description: Port of the SMTP server
+  SMTP_SECURE:
+    name: Secure SMTP
+    description: Use a secure TLS connection to the SMTP server
+  SMTP_USER:
+    name: SMTP username
+    description: Optional username used to authenticate with the SMTP server
+  SMTP_PASS:
+    name: SMTP password
+    description: Optional password used to authenticate with the SMTP server
+  SMTP_FROM:
+    name: SMTP sender
+    description: Sender address used for outgoing emails

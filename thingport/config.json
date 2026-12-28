@@ -1,0 +1,57 @@
+{
+   "name": "Thingport",
+   "slug": "thingport",
+   "version": "1.10.1",
+   "stage": "experimental",
+   "image": "ghcr.io/ddanii/ha-app-thingport",
+   "description": "DEVELOPMENT A self-hosted library for 3D printing models",
+   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/thingport",
+   "map": [
+      "addon_config:rw",
+      "media:rw"
+   ],
+   "init": false,
+   "options": {
+      "DATABASE_URL": "postgresql://thingport:thingport@db21ed7f-postgres:5432/thingport?schema=public",
+      "FILE_STORAGE": "/media/thingport/storage",
+      "AUTH_SECRET": null
+   },
+   "schema": {
+      "PUID": "int(1,)?",
+      "PGID": "int(1,)?",
+      "DATABASE_URL": "str",
+      "FILE_STORAGE": "str",
+      "PUBLIC_URL": "url?",
+      "CORS_ORIGINS": "str?",
+      "AUTH_SECRET": "password",
+      "AUTH_TOKEN_TTL": "int(1,)?",
+      "SHUTDOWN_GRACE_MS": "int(0,)?",
+      "UPLOAD_MAX_MB": "int(1,)?",
+      "TZ": "str?",
+      "FLARESOLVERR_URL": "url?",
+      "FLARESOLVERR_REQUIRE_HTTPS": "bool?",
+      "LOG_LEVEL": "list(debug|info|warn|error)?",
+      "LOG_FORMAT": "list(text|json)?",
+      "SMTP_HOST": "str?",
+      "SMTP_PORT": "port?",
+      "SMTP_SECURE": "bool?",
+      "SMTP_USER": "str?",
+      "SMTP_PASS": "password?",
+      "SMTP_FROM": "str?"
+   },
+   "ports": {
+      "8080/tcp": 8080,
+      "8000/tcp": 8000
+   },
+   "ports_description": {
+      "8080/tcp": "Web interface http",
+      "8000/tcp": "API port"
+   },
+   "ingress": true,
+   "ingress_port": 8080,
+   "ingress_stream": true,
+   "arch": [
+      "amd64",
+      "aarch64"
+   ]
+}

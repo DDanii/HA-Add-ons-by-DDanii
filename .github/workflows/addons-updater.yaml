@@ -1,0 +1,159 @@
+name: Add-on updater
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Check upstream add-on versions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Download updater script
+        env:
+          UPDATER_SCRIPT_URL: https://raw.githubusercontent.com/alexbelgium/hassio-addons/master/addons_updater/rootfs/etc/cont-init.d/99-run.sh
+        run: |
+          curl --fail --location --silent --show-error --retry 3 \
+            "$UPDATER_SCRIPT_URL" \
+            --output "$RUNNER_TEMP/99-run.sh"
+          grep -Fq 'rm -r /data/*' "$RUNNER_TEMP/99-run.sh"
+          sed -i 's|rm -r /data/\*|: # Preserve the generated checkout for the PR|' "$RUNNER_TEMP/99-run.sh"
+          bash -n "$RUNNER_TEMP/99-run.sh"
+
+      - name: Configure token-free dry run
+        run: |
+          mkdir -p "$RUNNER_TEMP/addons-updater"
+          jq -n \
+            --arg repository "$GITHUB_REPOSITORY" \
+            --arg gituser "github-actions[bot]" \
+            --arg gitmail "41898282+github-actions[bot]@users.noreply.github.com" \
+            '{
+              repository: $repository,
+              gituser: $gituser,
+              gitmail: $gitmail,
+              dry_run: true,
+              date_iso8601: true,
+              verbose: true
+            }' > "$RUNNER_TEMP/addons-updater/options.json"
+          chmod 600 "$RUNNER_TEMP/addons-updater/options.json"
+
+      - name: Run updater
+        run: |
+          docker run --rm \
+            --volume "$RUNNER_TEMP/addons-updater:/data" \
+            --volume "$RUNNER_TEMP/99-run.sh:/tmp/99-run.sh:ro" \
+            --entrypoint /usr/bin/with-contenv \
+            ghcr.io/alexbelgium/addons_updater-amd64:latest \
+            bashio /tmp/99-run.sh
+
+      - name: Apply generated updates and identify changed add-ons
+        id: changes
+        run: |
+          generated_repo="$RUNNER_TEMP/addons-updater/${GITHUB_REPOSITORY##*/}"
+          if [[ ! -d "$generated_repo/.git" ]]; then
+            echo "The updater did not produce its repository checkout." >&2
+            exit 1
+          fi
+
+          git -C "$generated_repo" diff --binary origin/HEAD...HEAD \
+            | git -C "$GITHUB_WORKSPACE" apply
+
+          mapfile -t changed_addons < <(
+            git diff --name-only \
+              | cut -d/ -f1 \
+              | sort -u \
+              | while IFS= read -r addon; do
+                  [[ -d "$addon" && -f "$addon/config.json" ]] && printf '%s\n' "$addon"
+                done
+          )
+          if [[ ${#changed_addons[@]} -eq 0 ]]; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo 'apps=[]' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          echo "apps=$(jq -nc '$ARGS.positional' --args "${changed_addons[@]}")" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update pull request
+        id: pull-request
+        if: steps.changes.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/addon-updates
+          delete-branch: true
+          title: "Update add-ons from upstream"
+          commit-message: "Update add-ons from upstream"
+          body: "Automated add-on version updates. This pull request will merge after lint and image builds pass."
+
+    outputs:
+      has_changes: ${{ steps.changes.outputs.has_changes || 'false' }}
+      apps: ${{ steps.changes.outputs.apps || '[]' }}
+      pr_number: ${{ steps.pull-request.outputs.pull-request-number }}
+      pr_branch: ${{ steps.pull-request.outputs.pull-request-branch }}
+
+  lint:
+    name: Lint ${{ matrix.app }}
+    needs: update
+    if: needs.update.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.update.outputs.apps) }}
+    steps:
+      - name: Check out the pull request branch
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.pr_branch }}
+
+      - name: Run add-on linter
+        uses: frenck/action-addon-linter@v2.21
+        with:
+          path: ./${{ matrix.app }}
+
+  build:
+    name: Build ${{ matrix.app }}
+    needs: update
+    if: needs.update.outputs.has_changes == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.update.outputs.apps) }}
+    uses: ./.github/workflows/build-app.yaml
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+    with:
+      app: ${{ matrix.app }}
+      publish: false
+      ref: ${{ needs.update.outputs.pr_branch }}
+    secrets: inherit
+
+  merge:
+    name: Merge validated pull request
+    needs: [update, lint, build]
+    if: >-
+      always() &&
+      needs.update.outputs.has_changes == 'true' &&
+      needs.update.outputs.pr_number != '' &&
+      needs.lint.result == 'success' &&
+      needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ needs.update.outputs.pr_number }}
+        run: gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
