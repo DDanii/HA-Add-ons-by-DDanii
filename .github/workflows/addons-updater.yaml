@@ -16,17 +16,6 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - name: Download updater script
-        env:
-          UPDATER_SCRIPT_URL: https://raw.githubusercontent.com/alexbelgium/hassio-addons/master/addons_updater/rootfs/etc/cont-init.d/99-run.sh
-        run: |
-          curl --fail --location --silent --show-error --retry 3 \
-            "$UPDATER_SCRIPT_URL" \
-            --output "$RUNNER_TEMP/99-run.sh"
-          grep -Fq 'rm -r /data/*' "$RUNNER_TEMP/99-run.sh"
-          sed -i 's|rm -r /data/\*|: # Preserve the generated checkout for the PR|' "$RUNNER_TEMP/99-run.sh"
-          bash -n "$RUNNER_TEMP/99-run.sh"
-
       - name: Configure token-free dry run
         run: |
           mkdir -p "$RUNNER_TEMP/addons-updater"
@@ -48,10 +37,17 @@ jobs:
         run: |
           docker run --rm \
             --volume "$RUNNER_TEMP/addons-updater:/data" \
-            --volume "$RUNNER_TEMP/99-run.sh:/tmp/99-run.sh:ro" \
-            --entrypoint /usr/bin/with-contenv \
+            --entrypoint /bin/bash \
             ghcr.io/alexbelgium/addons_updater-amd64:latest \
-            bashio /tmp/99-run.sh
+            -c '
+              set -e
+              mkdir -p /run/s6/container_environment
+              grep -Fq "rm -r /data/*" /etc/cont-init.d/99-run.sh
+              sed "s|rm -r /data/\\*|: # Preserve the generated checkout for the PR|" \
+                /etc/cont-init.d/99-run.sh > /tmp/99-run.sh
+              bash -n /tmp/99-run.sh
+              exec /usr/bin/with-contenv bashio /tmp/99-run.sh
+            '
 
       - name: Apply generated updates and identify changed add-ons
         id: changes
