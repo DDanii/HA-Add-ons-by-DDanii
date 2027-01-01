@@ -1,7 +1,7 @@
 {
   "name": "PancakeSlicer",
   "slug": "pancakeslicer",
-  "version": "0.6.5",
+  "version": "0.6.5.1",
   "image": "ghcr.io/ddanii/ha-app-pancakeslicer",
   "description": "Self-hostable and Non-planar 3D Printer Slicer",
   "url": "https://github.com/DDanii/HA-Add-ons-by-DDanii/tree/master/pancakeslicer",
