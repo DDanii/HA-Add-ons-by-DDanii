@@ -111,7 +111,7 @@ jobs:
           ref: ${{ needs.update.outputs.pr_branch }}
 
       - name: Run add-on linter
-        uses: frenck/action-addon-linter@v2.21
+        uses: frenck/action-addon-linter@v3.0.0
         with:
           path: ./${{ matrix.app }}
 
